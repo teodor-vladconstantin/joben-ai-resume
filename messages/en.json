@@ -96,7 +96,7 @@
         "Application ready"
       ],
       "whatWeFoundLabel": "What we found",
-      "categoryBreakdownLabel": "Category breakdown",
+      "categoryBreakdownLabel": "Account example, by category",
       "strengthsTitle": "Strengths identified",
       "strengthsDescription": "Strong action verbs and quantified bullet points throughout your experience section.",
       "improvementsTitle": "Improvement suggestions",
@@ -196,7 +196,7 @@
       ],
       "how": {
         "eyebrow": "How it works",
-        "title": "From a rejected resume to one that passes the ATS in three steps.",
+        "title": "From your current resume to one ready to send, in three steps.",
         "steps": [
           {
             "title": "Upload your resume",
@@ -204,7 +204,7 @@
           },
           {
             "title": "Get your score and fixes",
-            "text": "See a 0-100 score across five categories, plus the exact lines to improve with AI rewrites."
+            "text": "See a 0-100 score broken down by category. In your account you get five categories and AI rewrites for weak points."
           },
           {
             "title": "Tailor and export",
@@ -218,7 +218,7 @@
         "items": [
           {
             "title": "ATS score",
-            "text": "A 0-100 score across five categories before you apply."
+            "text": "A 0-100 score before you apply. In your account, across five categories."
           },
           {
             "title": "AI rewrite",
@@ -255,7 +255,7 @@
         "title": "Built for the way resumes actually get screened.",
         "items": [
           {
-            "title": "Scored like an ATS",
+            "title": "Checked against ATS criteria",
             "text": "The score follows the checks that parsers and recruiters run, so you fix what matters."
           },
           {
@@ -547,7 +547,7 @@
     "heading": "Your career is your most valuable asset. Start building it today.",
     "ctaPrimary": "Create Your Resume Now",
     "ctaSecondary": "View Dashboard",
-    "tagline": "Free AI resume builder that helps you pass ATS screens and get more interviews.",
+    "tagline": "AI resume builder, free to start. Check your resume and see what to fix before you apply.",
     "productHeading": "Product",
     "legalHeading": "Legal",
     "productLinks": [
@@ -596,7 +596,7 @@
     ],
     "salBadgeAlt": "SAL (Alternative Dispute Resolution) - ANPC",
     "productHuntLabel": "Find us on Product Hunt",
-    "creatorCredit": "Built by a software engineer who understands the job search struggle.",
+    "creatorCredit": "Built by Teodor Vlad Constantin",
     "companyLine": "Joben is operated by {legalName}, tax ID (CUI) {cui}, Trade Register no. {regCom}, registered office at {address}. Contact: {email}.",
     "companyHeading": "Company",
     "companyLinks": [
@@ -614,15 +614,29 @@
     "metaTitle": "About Joben: what it is and how it works",
     "metaDescription": "Joben is an AI resume builder with a 0 to 100 ATS score and AI rewriting that tailors your CV to each job. See how it works, who runs it and how to reach us.",
     "heading": "About Joben",
-    "intro": "Joben is an AI resume builder built for candidates who want to get past ATS filters and reach the interview. We score resumes, rewrite weak bullet points, and generate cover letters tailored to each application.",
+    "intro": "Joben is an AI resume builder built for candidates who want to get past ATS filters and reach the interview. Joben scores resumes, rewrites weak bullet points, and generates cover letters tailored to each application.",
+    "founder": {
+      "title": "Who built Joben",
+      "lead": "I'm Teodor Vlad Constantin. I built Joben on my own at 18, with Claude Code.",
+      "scoreHeading": "What you get",
+      "scoreBody": "Joben scores your resume from 0 to 100. In your account, the score is split into five categories, so you can see where you lose points:",
+      "toolsBody": "Then you can rewrite weak points with the help of AI. You can also generate a cover letter for the job you are applying to. Read every generated text and keep only what is true about you.",
+      "freeHeading": "What you can try without an account",
+      "freeBody": "You can check a PDF or DOCX resume for free. You see a score from 0 to 100 right away. If there are more fixes, the full list appears after you leave an email address. The guides are in Romanian and English.",
+      "feedbackHeading": "If something is off",
+      "feedbackBody": "If something breaks or a score looks wrong, write to me at {email}. Tell me what you tried and what you saw.",
+      "cta": "Check your resume for free",
+      "guidesLink": "Read the guides",
+      "linkedinCta": "View profile"
+    },
     "contactHeading": "Contact",
-    "contactBody": "Questions, feedback, or a request about your data? Reach us at {email}."
+    "contactBody": "Questions or feedback? Write to {email}. Requests about your data go to {privacyEmail}."
   },
   "Contact": {
     "metaTitle": "Contact",
-    "metaDescription": "Contact the Joben team for product questions, billing help, privacy and GDPR requests or partnership inquiries. Find our email and company details here.",
+    "metaDescription": "Contact Joben for product questions, billing help, privacy and GDPR requests or partnership inquiries. Find our email and company details here.",
     "heading": "Contact Joben",
-    "intro": "Joben is an AI resume and cover letter builder operated by a registered Romanian company. Write to us about how the product works, a problem with your account or a subscription, feedback on a feature, or a request about your personal data. Messages go to a real inbox that the team reads.",
+    "intro": "Joben is an AI resume and cover letter builder operated by a registered Romanian company. Write to us about how the product works, a problem with your account or a subscription, feedback on a feature, or a request about your personal data.",
     "generalHeading": "General questions and support",
     "generalBody": "For product questions, account help, billing and feedback, write to {email}. Include the email address of your Joben account and a short description of what you were doing, so we can look into it quickly.",
     "privacyHeading": "Privacy and data requests",

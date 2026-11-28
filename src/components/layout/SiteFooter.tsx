@@ -127,7 +127,11 @@ export async function SiteFooter() {
 
         <div data-nosnippet className="mt-8 flex flex-col items-start gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl space-y-2">
-            <p className="text-xs text-muted-foreground">{t('creatorCredit')}</p>
+            <p className="text-xs">
+              <AppLink href="/about" className="text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground">
+                {t('creatorCredit')}
+              </AppLink>
+            </p>
             <CompanyDetails className="text-xs text-muted-foreground" />
           </div>
 

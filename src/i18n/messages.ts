@@ -182,7 +182,21 @@ export type Messages = {
     heading: string
     intro: string
     contactHeading: string
-    contactBody: string // {email}
+    contactBody: string // {email} {privacyEmail}
+    founder: {
+      title: string
+      lead: string
+      scoreHeading: string
+      scoreBody: string
+      toolsBody: string
+      freeHeading: string
+      freeBody: string
+      feedbackHeading: string
+      feedbackBody: string // {email}
+      cta: string
+      guidesLink: string
+      linkedinCta: string
+    }
   }
   Contact: {
     metaTitle: string
