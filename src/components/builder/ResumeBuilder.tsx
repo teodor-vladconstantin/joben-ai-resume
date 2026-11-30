@@ -410,6 +410,15 @@ export function ResumeBuilder() {
   const [pendingFocusKey, setPendingFocusKey] = useState<string | null>(null)
   const [flashedFieldKey, setFlashedFieldKey] = useState<string | null>(null)
   const creationSourceRef = useRef<'import' | 'scratch'>('scratch')
+  // Guards the first save: the autosave timer fires again while the POST is
+  // still running, and a second POST creates a duplicate or hits the CV limit.
+  const createLockRef = useRef(false)
+  // Set after a plan-limit answer, so typing does not repeat the same request.
+  const createRefusedRef = useRef(false)
+  const latestResumeDataRef = useRef(resumeData)
+  useEffect(() => {
+    latestResumeDataRef.current = resumeData
+  }, [resumeData])
   const params = useParams<{ id: string }>()
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -635,39 +644,64 @@ export function ResumeBuilder() {
     }
 
     if (!resumeId && isCreateMode) {
-      const createRes = await fetch('/api/resumes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, source: creationSourceRef.current }),
-      })
-
-      if (!createRes.ok) {
-        try {
-          const errorPayload = (await createRes.json()) as {
-            error?: string
-            showUpgrade?: boolean
-          }
-
-          if (errorPayload.showUpgrade) {
-            setUpgradeMessage(serverError(errorPayload, t('save.upgradeMessage')))
-            setShowUpgradeModal(true)
-          }
-        } catch {
-          // Keep existing behavior when response body is unavailable.
-        }
-
+      if (createLockRef.current) return
+      if (createRefusedRef.current) {
         setSaveStatus('error')
         return
       }
+      createLockRef.current = true
+      let createdId: string | undefined
 
-      const created = (await createRes.json()) as { resume?: { id: string } }
-      if (created.resume?.id) {
-        setResumeId(created.resume.id)
-        router.replace(`/resumes/${created.resume.id}`)
+      try {
+        const createRes = await fetch('/api/resumes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, source: creationSourceRef.current }),
+        })
+
+        if (!createRes.ok) {
+          try {
+            const errorPayload = (await createRes.json()) as {
+              error?: string
+              showUpgrade?: boolean
+            }
+
+            if (errorPayload.showUpgrade) {
+              createRefusedRef.current = true
+              setUpgradeMessage(serverError(errorPayload, t('save.upgradeMessage')))
+              setShowUpgradeModal(true)
+            }
+          } catch {
+            // Keep existing behavior when response body is unavailable.
+          }
+
+          setSaveStatus('error')
+          return
+        }
+
+        const created = (await createRes.json()) as { resume?: { id: string } }
+        createdId = created.resume?.id
+        if (createdId) {
+          // Save what was typed while the create request was running, before
+          // the redirect reloads the editor from the database.
+          const latest = latestResumeDataRef.current
+          if (latest !== resumeData) {
+            await fetch(`/api/resumes/${createdId}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: latest }),
+            }).catch(() => {}) // the next autosave retries; the redirect must still happen
+          }
+          setResumeId(createdId)
+          router.replace(`/resumes/${createdId}`)
+        }
+
+        setSaveStatus('saved')
+        return
+      } finally {
+        // Stays locked after success: this editor must never create a second row.
+        if (!createdId) createLockRef.current = false
       }
-
-      setSaveStatus('saved')
-      return
     }
 
     const targetId = resumeId || routeResumeId
@@ -2252,7 +2286,11 @@ export function ResumeBuilder() {
         
         <div data-tour="editor-export" className="shrink-0 p-4 border-t border-border bg-background flex justify-between items-center gap-4" suppressHydrationWarning>
           <button
-            onClick={() => void persistResume()}
+            onClick={() => {
+              // An explicit save asks again, e.g. after an upgrade in another tab.
+              createRefusedRef.current = false
+              void persistResume()
+            }}
             disabled={isLoading || isImportingPdf || isExportingPdf || saveStatus === 'saving'}
             className="flex-1 bg-card border border-border hover:bg-card text-foreground px-4 py-2.5 rounded-md font-medium transition-colors flex items-center justify-center gap-2 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >

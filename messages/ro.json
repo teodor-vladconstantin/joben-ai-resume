@@ -1509,7 +1509,7 @@
       "networkError": "Eroare de rețea la exportul PDF-ului"
     },
     "save": {
-      "upgradeMessage": "Această acțiune necesită acces Pro."
+      "upgradeMessage": "Ai atins limita de CV-uri salvate. Planul gratuit păstrează 1 CV, iar Pass 14 zile și Pro până la 3."
     },
     "untitledResumeFallback": "CV Fără Titlu",
     "exportFilenameFallback": "cv",
@@ -2052,7 +2052,7 @@
       "year": "Introdu un an din 4 cifre.",
       "yearOrder": "Anul de final nu poate fi înaintea celui de început.",
       "create": "Nu am putut crea CV-ul. Încearcă din nou.",
-      "limit": "Ai atins limita de CV-uri salvate din planul tău."
+      "limit": "Ai atins limita de CV-uri salvate. Planul gratuit păstrează 1 CV, iar Pass 14 zile și Pro până la 3."
     }
   },
   "Withdrawal": {
