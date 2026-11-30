@@ -96,7 +96,7 @@
         "Pregătit de aplicare"
       ],
       "whatWeFoundLabel": "Ce am găsit",
-      "categoryBreakdownLabel": "Detaliere pe categorii",
+      "categoryBreakdownLabel": "Exemplu din cont, pe categorii",
       "strengthsTitle": "Puncte forte identificate",
       "strengthsDescription": "Verbe de acțiune puternice și puncte cuantificate pe toată secțiunea de experiență.",
       "improvementsTitle": "Sugestii de îmbunătățire",
@@ -196,7 +196,7 @@
       ],
       "how": {
         "eyebrow": "Cum funcționează",
-        "title": "De la un CV respins la unul care trece de ATS, în trei pași.",
+        "title": "De la CV-ul de acum la unul gata de trimis, în trei pași.",
         "steps": [
           {
             "title": "Încarci CV-ul",
@@ -204,7 +204,7 @@
           },
           {
             "title": "Primești scorul și îmbunătățirile",
-            "text": "Vezi un scor de la 0 la 100 pe cinci categorii și exact rândurile de corectat, cu rescrieri AI."
+            "text": "Vezi un scor de la 0 la 100, pe categorii. În cont primești cinci categorii și rescrieri AI pentru punctele slabe."
           },
           {
             "title": "Adaptezi și exporți",
@@ -218,7 +218,7 @@
         "items": [
           {
             "title": "Scor ATS",
-            "text": "Un scor de la 0 la 100 pe cinci categorii, înainte să aplici."
+            "text": "Un scor de la 0 la 100 înainte să aplici. În cont, pe cinci categorii."
           },
           {
             "title": "Rescriere cu AI",
@@ -255,7 +255,7 @@
         "title": "Făcut pentru felul în care sunt filtrate CV-urile.",
         "items": [
           {
-            "title": "Evaluat ca de un ATS",
+            "title": "Verificat pe criterii ATS",
             "text": "Scorul urmărește verificările făcute de parsere și recrutori, deci repari ce contează."
           },
           {
@@ -410,6 +410,8 @@
     "reportSentTo": "Raport trimis la {email}.",
     "sendDifferentEmail": "Trimite la alt email",
     "moreFixesByEmail": "{count, plural, one {Mai este # corecție} few {Mai sunt # corecții} other {Mai sunt # de corecții}}. Introdu emailul de mai jos ca să vezi lista completă aici și să o primești în inbox.",
+    "moreFixesChoice": "{count, plural, one {Mai este # corecție} few {Mai sunt # corecții} other {Mai sunt # de corecții}}. Le vezi pe toate cu un cont gratuit sau le primești pe email, mai jos.",
+    "unlockWithAccount": "Vezi toate corecțiile cu cont gratuit",
     "getReportByEmail": "Primește raportul pe email",
     "emailExplainer": "Îți trimitem scorul, analiza pe categorii și problemele găsite direct în inbox. Prin trimitere ești de acord să primești raportul și până la 2 emailuri ulterioare cu sfaturi pentru CV. Te poți dezabona oricând, iar detaliile sunt în Politica de Confidențialitate.",
     "emailPlaceholder": "tu@email.com",
@@ -547,7 +549,7 @@
     "heading": "Cariera ta e cel mai valoros activ pe care îl ai. Începe să o construiești azi.",
     "ctaPrimary": "Creează-ți CV-ul Acum",
     "ctaSecondary": "Vezi Dashboard-ul",
-    "tagline": "Editor de CV AI gratuit care te ajută să treci de filtrele ATS și să primești mai multe interviuri.",
+    "tagline": "Editor de CV cu AI, gratuit la început. Verifici CV-ul și vezi ce ai de reparat înainte să aplici.",
     "productHeading": "Produs",
     "legalHeading": "Legal",
     "productLinks": [
@@ -596,7 +598,7 @@
     ],
     "salBadgeAlt": "SAL (Soluționarea Alternativă a Litigiilor) - ANPC",
     "productHuntLabel": "Găsește-ne pe Product Hunt",
-    "creatorCredit": "Construit de un inginer software care înțelege lupta căutării unui job.",
+    "creatorCredit": "Construit de Teodor Vlad Constantin",
     "companyLine": "Joben este operat de {legalName}, CUI {cui}, Nr. Reg. Com. {regCom}, cu sediul social în {address}. Contact: {email}.",
     "companyHeading": "Companie",
     "companyLinks": [
@@ -614,15 +616,29 @@
     "metaTitle": "Despre Joben: ce este și cum funcționează",
     "metaDescription": "Joben este un constructor de CV cu AI, scor ATS de la 0 la 100 și rescriere automată pentru fiecare job. Află cum funcționează și cum ne contactezi.",
     "heading": "Despre Joben",
-    "intro": "Joben e un editor de CV cu inteligență artificială, construit pentru candidații care vor să treacă de filtrele ATS și să ajungă la interviu. Evaluăm CV-uri, rescriem punctele slabe și generăm scrisori de intenție adaptate fiecărei aplicații.",
+    "intro": "Joben e un editor de CV cu inteligență artificială, construit pentru candidații care vor să treacă de filtrele ATS și să ajungă la interviu. Joben evaluează CV-uri, rescrie punctele slabe și generează scrisori de intenție adaptate fiecărei aplicații.",
+    "founder": {
+      "title": "Cine a construit Joben",
+      "lead": "Sunt Teodor Vlad Constantin. La 18 ani am construit Joben singur, cu Claude Code.",
+      "scoreHeading": "Ce primești",
+      "scoreBody": "Joben notează CV-ul de la 0 la 100. În cont, scorul este împărțit pe cinci categorii, ca să vezi unde pierzi puncte:",
+      "toolsBody": "Apoi poți rescrie punctele slabe cu ajutorul AI. Poți genera și o scrisoare de intenție pentru jobul la care aplici. Citește fiecare text generat și păstrează doar ce este adevărat despre tine.",
+      "freeHeading": "Ce poți încerca fără cont",
+      "freeBody": "Poți verifica gratuit un CV în format PDF sau DOCX. Vezi pe loc un scor de la 0 la 100. Dacă sunt mai multe corecții, lista completă apare după ce lași o adresă de email. Ghidurile sunt în română și în engleză.",
+      "feedbackHeading": "Dacă ceva nu merge",
+      "feedbackBody": "Dacă ceva nu funcționează sau un scor ți se pare greșit, scrie-mi la {email}. Spune-mi ce ai încercat și ce ai văzut.",
+      "cta": "Verifică-ți CV-ul gratuit",
+      "guidesLink": "Citește ghidurile",
+      "linkedinCta": "Vezi profilul"
+    },
     "contactHeading": "Contact",
-    "contactBody": "Întrebări, feedback sau o solicitare legată de datele tale? Ne găsești la {email}."
+    "contactBody": "Întrebări sau feedback? Scrie la {email}. Solicitările despre datele tale merg la {privacyEmail}."
   },
   "Contact": {
     "metaTitle": "Contact",
-    "metaDescription": "Contactează echipa Joben pentru întrebări despre produs, facturare, solicitări privind datele personale sau parteneriate. Găsești emailul și datele companiei.",
+    "metaDescription": "Contactează Joben pentru întrebări despre produs, facturare, solicitări privind datele personale sau parteneriate. Găsești emailul și datele companiei.",
     "heading": "Contact Joben",
-    "intro": "Joben e un editor de CV și scrisori de intenție cu inteligență artificială, operat de o companie înregistrată în România. Scrie-ne despre cum funcționează produsul, o problemă cu contul sau abonamentul, feedback pentru o funcție sau o solicitare privind datele tale personale. Mesajele ajung într-o căsuță de email citită de echipă.",
+    "intro": "Joben e un editor de CV și scrisori de intenție cu inteligență artificială, operat de o companie înregistrată în România. Scrie-ne despre cum funcționează produsul, o problemă cu contul sau abonamentul, feedback pentru o funcție sau o solicitare privind datele tale personale.",
     "generalHeading": "Întrebări generale și suport",
     "generalBody": "Pentru întrebări despre produs, ajutor cu contul, facturare și feedback, scrie-ne la {email}. Include adresa de email a contului Joben și o scurtă descriere a ce făceai, ca să putem verifica rapid.",
     "privacyHeading": "Confidențialitate și solicitări privind datele",
@@ -1495,7 +1511,7 @@
       "networkError": "Eroare de rețea la exportul PDF-ului"
     },
     "save": {
-      "upgradeMessage": "Această acțiune necesită acces Pro."
+      "upgradeMessage": "Ai atins limita de CV-uri salvate. Planul gratuit păstrează 1 CV, iar Pass 14 zile și Pro până la 3."
     },
     "untitledResumeFallback": "CV Fără Titlu",
     "exportFilenameFallback": "cv",
@@ -2038,7 +2054,7 @@
       "year": "Introdu un an din 4 cifre.",
       "yearOrder": "Anul de final nu poate fi înaintea celui de început.",
       "create": "Nu am putut crea CV-ul. Încearcă din nou.",
-      "limit": "Ai atins limita de CV-uri salvate din planul tău."
+      "limit": "Ai atins limita de CV-uri salvate. Planul gratuit păstrează 1 CV, iar Pass 14 zile și Pro până la 3."
     }
   },
   "Withdrawal": {

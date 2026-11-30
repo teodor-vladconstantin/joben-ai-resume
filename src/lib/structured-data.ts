@@ -1,4 +1,5 @@
 import { siteConfig, company } from '@/lib/content'
+import { SOCIAL_URLS } from '@/lib/social-links'
 
 // Standalone Organization entity for the @graph, referenced by @id from
 // WebSite.publisher and any other node that needs it, instead of duplicating
@@ -27,11 +28,7 @@ export function organizationJsonLd() {
       url: `${siteConfig.url}/jobeneu_logo.jpg`,
     },
     sameAs: [
-      'https://www.linkedin.com/company/jobeneu/',
-      'https://www.instagram.com/joben.eu',
-      'https://www.facebook.com/people/Jobeneu/100066505480256/',
-      'https://www.tiktok.com/@getjoben.eu',
-      'https://www.youtube.com/@jobenofficial',
+      ...Object.values(SOCIAL_URLS),
       'https://www.producthunt.com/products/joben',
     ],
     contactPoint: {

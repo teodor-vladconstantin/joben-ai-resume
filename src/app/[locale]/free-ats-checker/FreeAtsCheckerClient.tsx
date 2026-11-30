@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Upload, Loader2, AlertTriangle, CheckCircle2, RotateCcw, FileText } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useAuth } from '@clerk/nextjs'
 import posthog from 'posthog-js'
 import { Card } from '@/components/ui/Card'
 import { Progress } from '@/components/ui/progress'
@@ -127,6 +128,7 @@ export function FreeAtsCheckerClient() {
   const serverError = useServerError()
   const locale = useLocale()
   const tGrade = useTranslations('Grade')
+  const { isLoaded, isSignedIn } = useAuth()
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -402,7 +404,22 @@ export function FreeAtsCheckerClient() {
               ))}
             </ul>
             {hiddenIssuesCount > 0 && (
-              <p className="mt-4 text-sm font-semibold text-foreground">{t('moreFixesByEmail', { count: hiddenIssuesCount })}</p>
+              isLoaded && !isSignedIn ? (
+                // A new account claims this scan, and the dashboard lists every fix.
+                <div
+                  className="mt-4"
+                  onClickCapture={(event) => {
+                    if (isCtaClick(event)) posthog.capture('ats_result_cta_clicked', { cta: 'unlock', scanId, score: result.overall_score })
+                  }}
+                >
+                  <p className="text-sm font-semibold text-foreground">{t('moreFixesChoice', { count: hiddenIssuesCount })}</p>
+                  <AuthAwareSignupLink signedOutHref={signUpHref} className={`mt-3 inline-flex ${buttonVariants('primary', 'md')}`}>
+                    {t('unlockWithAccount')}
+                  </AuthAwareSignupLink>
+                </div>
+              ) : (
+                <p className="mt-4 text-sm font-semibold text-foreground">{t('moreFixesByEmail', { count: hiddenIssuesCount })}</p>
+              )
             )}
           </Card>
         )}

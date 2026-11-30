@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }[] = [
     { path: { ro: '', en: '' }, lastModified: '2026-10-07', changeFrequency: 'weekly', priority: 1.0 },
     { path: { ro: '/pricing', en: '/pricing' }, lastModified: '2026-10-14', changeFrequency: 'monthly', priority: 0.9 },
-    { path: { ro: '/about', en: '/about' }, lastModified: '2026-09-20', changeFrequency: 'yearly', priority: 0.5 },
+    { path: { ro: '/about', en: '/about' }, lastModified: '2026-11-28', changeFrequency: 'yearly', priority: 0.5 },
     { path: { ro: '/contact', en: '/contact' }, lastModified: '2026-10-07', changeFrequency: 'yearly', priority: 0.5 },
     { path: { ro: '/privacy', en: '/privacy' }, lastModified: '2026-10-14', changeFrequency: 'yearly', priority: 0.3 },
     { path: { ro: '/terms', en: '/terms' }, lastModified: '2026-10-14', changeFrequency: 'yearly', priority: 0.3 },
