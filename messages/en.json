@@ -1509,7 +1509,7 @@
       "networkError": "Network error while exporting PDF"
     },
     "save": {
-      "upgradeMessage": "This action requires Pro access."
+      "upgradeMessage": "You reached your saved resume limit. Free keeps 1 resume; the 14-day Pass and Pro keep up to 3."
     },
     "untitledResumeFallback": "Untitled Resume",
     "exportFilenameFallback": "resume",
@@ -2052,7 +2052,7 @@
       "year": "Enter a 4 digit year.",
       "yearOrder": "End year cannot be before the start year.",
       "create": "We could not create your resume. Please try again.",
-      "limit": "You reached the saved resume limit on your plan."
+      "limit": "You reached your saved resume limit. Free keeps 1 resume; the 14-day Pass and Pro keep up to 3."
     }
   },
   "Withdrawal": {

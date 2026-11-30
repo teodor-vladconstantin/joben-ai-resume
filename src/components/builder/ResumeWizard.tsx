@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Textarea } from '@/components/ui/textarea'
 import { Progress } from '@/components/ui/progress'
+import { UpgradeBanner } from '@/components/ui/UpgradeBanner'
 
 const yearRe = /^\d{4}$/
 const required = z.string().trim().min(1, 'required')
@@ -118,6 +119,7 @@ export function ResumeWizard() {
   const [step, setStep] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [showUpgrade, setShowUpgrade] = useState(false)
   const form = useForm<WizardValues>({ resolver: zodResolver(schema), defaultValues: defaults, mode: 'onTouched' })
   const { register, trigger, setValue, control, formState: { errors } } = form
   const last = step === STEPS.length - 1
@@ -168,6 +170,7 @@ export function ResumeWizard() {
       const id = payload?.resume?.id
       if (!res.ok || !id) {
         setSubmitError(payload?.showUpgrade ? t('errors.limit') : t('errors.create'))
+        if (payload?.showUpgrade) setShowUpgrade(true)
         setSubmitting(false)
         return
       }
@@ -271,6 +274,7 @@ export function ResumeWizard() {
       <p className="mt-4 text-center text-xs">
         <Link href="/resumes/new?blank=1" className="text-muted-foreground underline hover:text-foreground">{t('skip')}</Link>
       </p>
+      <UpgradeBanner open={showUpgrade} message={t('errors.limit')} onClose={() => setShowUpgrade(false)} />
     </div>
   )
 }
