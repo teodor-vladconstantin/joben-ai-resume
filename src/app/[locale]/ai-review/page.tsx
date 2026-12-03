@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import posthog from 'posthog-js'
 import { Link, useRouter } from '@/i18n/navigation'
 import { AppNav } from '@/components/shell/AppNav'
 import { buttonVariants } from '@/components/ui/Button'
@@ -167,10 +168,18 @@ export default function AIReviewPage() {
         body: JSON.stringify({
           resumeText,
           jobDescription,
-          resumeId: resumeId || null,
+          resumeId: resumeId || undefined,
           locale,
         }),
       })
+
+      // Before the body is parsed: a gateway error page is not JSON.
+      if (!analyzeRes.ok) {
+        posthog.capture('ai_review_analyze_failed', {
+          status: analyzeRes.status,
+          source: uploadedText ? 'upload' : 'saved_resume',
+        })
+      }
 
       const payload = (await analyzeRes.json()) as {
         error?: string
@@ -313,7 +322,11 @@ export default function AIReviewPage() {
                 className="mt-4 w-full h-24 bg-card border border-border rounded-sm px-4 py-2 text-foreground resize-none transition-colors duration-150 ease-out focus:border-primary focus:outline-none"
                 placeholder={t('jobDescriptionPlaceholder')}
               />
-              {error ? <p className="text-sm text-foreground border-l-2 border-foreground pl-2 mt-3">{error}</p> : null}
+              {error ? (
+                <p role="alert" className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
+                  {error}
+                </p>
+              ) : null}
               {isAnalyzing ? (
                 <div className="mt-4">
                   <AILoadingState stage="analyzing" />
