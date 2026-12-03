@@ -94,7 +94,8 @@ export const analyzeSchema = z
   .object({
     resumeText: nonEmptyTrimmedString(RESUME_TEXT_MAX),
     jobDescription: optionalTrimmedString(LONG_TEXT_MAX),
-    resumeId: uuidLike.optional(),
+    // An uploaded PDF has no saved resume; older clients send null for it.
+    resumeId: uuidLike.nullish(),
     locale: z.enum(['en', 'ro']).optional(),
   })
   .strict()
