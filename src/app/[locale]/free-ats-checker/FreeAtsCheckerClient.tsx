@@ -282,8 +282,12 @@ export function FreeAtsCheckerClient() {
           posthog.capture('ats_scan_rate_limited')
           setIsRateLimited(true)
         } else {
-          posthog.capture('ats_scan_failed', { status: response.status, reason: 'server' })
-          setError(serverError(payload, t(response.status === 400 ? 'errors.unreadable' : 'errors.generic')))
+          const unreadable = response.status === 400 || response.status === 422
+          posthog.capture('ats_scan_failed', {
+            status: response.status,
+            reason: response.status === 422 ? 'no_readable_text' : 'server',
+          })
+          setError(serverError(payload, t(unreadable ? 'errors.unreadable' : 'errors.generic')))
         }
         setIsScanning(false)
         return
