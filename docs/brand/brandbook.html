@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joben brandbook v1.0</title>
+<style>
+:root{--paper:#fafaf7;--ink:#0a0a0a;--card:#fff;--muted:#5c5c57;--border:#d9d8d2;--green:#2cb87a;--brand:#1f8a5b;--tint:#e8f6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,ui-sans-serif,system-ui,sans-serif;line-height:1.55}
+main{max-width:1200px;margin:0 auto;padding:48px 24px 96px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}
+h1{font-size:clamp(2.5rem,2rem + 2.5vw,3.5rem);letter-spacing:-.03em;line-height:1.05;margin:.3em 0}
+h2{font-size:2.5rem;letter-spacing:-.02em;margin:0 0 .4em}
+h3{font-size:1.25rem;margin:0 0 .3em}
+section{border-top:1px solid var(--ink);padding:40px 0;margin-top:40px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.sw{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.sw .c{height:90px}
+.sw .t{padding:10px 12px;font-size:.85rem}
+.sw b{display:block}
+.sw code{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.78rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.dark{background:#0a0a0e;color:#f5f1eb;border-radius:16px;padding:24px}
+.btn{display:inline-block;border-radius:999px;padding:12px 24px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.p{background:var(--green);color:#0a0a0a}
+.btn.s{border-color:var(--border);color:var(--ink)}
+.ring{width:160px;height:160px;border-radius:50%;border:10px solid var(--green);display:grid;place-items:center;text-align:center;background:#12121a;color:#f5f1eb}
+.ring b{font-size:3.5rem;line-height:1}
+.ring span{color:var(--green);font-family:"JetBrains Mono",monospace}
+.logo{display:flex;gap:20px;align-items:center}
+.logo img{width:96px;height:96px;border-radius:12px}
+.word{letter-spacing:.35em;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:1.4rem}
+ul{padding-left:1.2em}
+li{margin:.3em 0}
+.do{border-left:4px solid var(--green);padding-left:12px}
+.dont{border-left:4px solid #c2362b;padding-left:12px}
+</style>
+</head>
+<body>
+<main>
+<p class="mono">Brandbook / v1.0 / 2026-12-09</p>
+<h1>Joben</h1>
+<p style="font-size:1.25rem;max-width:60ch">A free AI tool that scores a CV for ATS compatibility and rewrites its weak points. Ink on paper, one green, the score as the hero.</p>
+
+<section>
+<p class="mono">01 / Logo</p>
+<div class="grid g2">
+  <div class="dark"><div class="logo"><img src="logo.jpg" alt="Joben logo"><span class="word">JOBEN</span></div>
+  <p style="color:#8a8a92">Mark on <code>#0a0a0a</code>. Clear space: half the mark height. Minimum 24px.</p></div>
+  <div class="card"><h3>On paper</h3><p>Place the mark inside a black rounded square. A vector (SVG) version is still open, see the markdown file.</p>
+  <img src="og-image.png" alt="Default Open Graph image" style="width:100%;border-radius:10px"></div>
+</div>
+</section>
+
+<section>
+<p class="mono">02 / Color</p>
+<h2>Ink, paper, one green</h2>
+<div class="grid g4">
+  <div class="sw"><div class="c" style="background:#fafaf7"></div><div class="t"><b>Paper</b><code>#fafaf7</code></div></div>
+  <div class="sw"><div class="c" style="background:#0a0a0a"></div><div class="t"><b>Ink</b><code>#0a0a0a</code></div></div>
+  <div class="sw"><div class="c" style="background:#2cb87a"></div><div class="t"><b>Green (fill)</b><code>#2cb87a</code></div></div>
+  <div class="sw"><div class="c" style="background:#1f8a5b"></div><div class="t"><b>Brand green (text)</b><code>#1f8a5b</code></div></div>
+  <div class="sw"><div class="c" style="background:#e8f6ef"></div><div class="t"><b>Accent tint</b><code>#e8f6ef</code></div></div>
+  <div class="sw"><div class="c" style="background:#f1f0ea"></div><div class="t"><b>Muted</b><code>#f1f0ea</code></div></div>
+  <div class="sw"><div class="c" style="background:#d9d8d2"></div><div class="t"><b>Border</b><code>#d9d8d2</code></div></div>
+  <div class="sw"><div class="c" style="background:#5c5c57"></div><div class="t"><b>Muted text</b><code>#5c5c57</code></div></div>
+  <div class="sw"><div class="c" style="background:#0a0a0e"></div><div class="t"><b>Dark background</b><code>#0a0a0e</code></div></div>
+  <div class="sw"><div class="c" style="background:#12121a"></div><div class="t"><b>Dark card</b><code>#12121a</code></div></div>
+  <div class="sw"><div class="c" style="background:#f5f1eb"></div><div class="t"><b>Dark text</b><code>#f5f1eb</code></div></div>
+  <div class="sw"><div class="c" style="background:#c2362b"></div><div class="t"><b>Danger</b><code>#c2362b</code></div></div>
+</div>
+<p>Text on a green fill is always ink. Green on paper measures about 2.4:1, so it never carries body text there.</p>
+</section>
+
+<section>
+<p class="mono">03 / Typography</p>
+<div class="grid g2">
+  <div class="card"><p class="mono">Poppins 400 / 500 / 600 / 700</p>
+  <div style="font-size:3.5rem;letter-spacing:-.03em;font-weight:700;line-height:1.05">Your CV, scored.</div>
+  <p style="font-size:1.25rem">Body large 1.25rem. Body 1rem. Headings tight, sentence case.</p></div>
+  <div class="card"><p class="mono">JetBrains Mono</p>
+  <div class="mono" style="font-size:.9rem">01 / Score &nbsp; 02 / Tailor &nbsp; 03 / Rewrite</div>
+  <p>Labels, numbers and step counters. Uppercase, wide tracking.</p></div>
+</div>
+</section>
+
+<section>
+<p class="mono">04 / Components</p>
+<div class="grid g2">
+  <div class="card"><h3>Buttons</h3><p><a class="btn p" href="#">Scan my CV free</a> &nbsp; <a class="btn s" href="#">See pricing</a></p>
+  <p style="color:var(--muted)">Pill shape. Primary is green with ink text.</p></div>
+  <div class="card"><h3>Score ring</h3><div class="ring"><div><b>94</b><br><span>/ 100</span></div></div>
+  <p style="color:var(--muted)">Sample value, always labeled as sample.</p></div>
+</div>
+</section>
+
+<section>
+<p class="mono">05 / Voice</p>
+<div class="grid g2">
+  <div class="do"><h3>Write like this</h3><ul>
+  <li>Your CV scored 72. Fix the 3 bullets below to reach 85.</li>
+  <li>Upload a PDF. You get the score in 30 seconds.</li>
+  <li>Specific: a number, a section, a file name.</li></ul></div>
+  <div class="dont"><h3>Avoid</h3><ul>
+  <li>Em dashes in any user-facing copy.</li>
+  <li>Sentences that deny one thing and then state another.</li>
+  <li>Filler: delve, leverage, seamless, unlock.</li>
+  <li>Invented testimonials, counts or reviews.</li></ul></div>
+</div>
+</section>
+
+<section>
+<p class="mono">06 / Motion and shape</p>
+<p>Radius 10px, large cards 16px, pills for buttons. Depth from surface steps and 1px borders. Easing <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. Animate transform, opacity and clip-path only, each reveal once. Reduced motion shows the finished state.</p>
+</section>
+</main>
+</body>
+</html>

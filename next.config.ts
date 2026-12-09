@@ -225,6 +225,11 @@ const nextConfig: NextConfig = {
       // glossary link had no locale prefix. Both targets exist (200).
       { source: '/en/ghiduri/cv-dupa-o-pauza-in-cariera', destination: '/en/guides/resume-after-a-career-gap', statusCode: 301 as const },
       { source: '/glossary/how-to-ask-for-interview-feedback', destination: '/en/glossary/how-to-ask-for-interview-feedback', statusCode: 301 as const },
+      // Old WordPress URLs still listed as 404 in Search Console (2026-12-09). /job/* and /job-tag/*
+      // stay 404 on purpose: those listings no longer exist and a redirect to an unrelated page is a soft 404.
+      { source: '/home', destination: '/', statusCode: 301 as const },
+      { source: '/pages', destination: '/', statusCode: 301 as const },
+      { source: '/about-us', destination: '/en/about', statusCode: 301 as const },
     ]
   },
   async rewrites() {
