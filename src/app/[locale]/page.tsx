@@ -21,7 +21,7 @@ export default async function Home({ params }: { params: Promise<{ locale: AppLo
   const { locale } = await params
   setRequestLocale(locale)
   const messages = (await getMessages({ locale })) as unknown as Messages
-  const { Common, Home: home, Pricing: pricing, Faq: faq, Footer: footer } = messages
+  const { Common, Home: home, Pricing: pricing, Faq: faq } = messages
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -190,10 +190,9 @@ export default async function Home({ params }: { params: Promise<{ locale: AppLo
         </Section>
 
         <CtaCard title={lp.cta.title} text={lp.cta.text}>
-          <AuthAwareSignupLink ctaId="home_footer" className={buttonVariants('primary', 'lg')}>
-            {footer.ctaPrimary} <ArrowRight />
+          <AuthAwareSignupLink ctaId="home_footer" signedOutHref={atsCheckerPath(locale)} className={buttonVariants('primary', 'lg')}>
+            {home.cta} <ArrowRight />
           </AuthAwareSignupLink>
-          <AppLink href="/dashboard" className={buttonVariants('outline', 'lg')}>{footer.ctaSecondary}</AppLink>
         </CtaCard>
       </main>
     </div>

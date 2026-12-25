@@ -32,7 +32,7 @@ export interface GuideContent {
   sections: GuideSection[]
   /** Rendered visibly AND emitted as FAQPage JSON-LD. */
   faq: { question: string; answer: string }[]
-  /** Shows the AtsScanCta card under the direct answer and after the first section. */
+  /** Analytics location of the AtsScanCta card under the direct answer (default: 'guide'). */
   ctaLocation?: AtsCtaLocation
 }
 

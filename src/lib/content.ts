@@ -2,7 +2,7 @@ export { company } from "@/lib/legal/company";
 
 export const siteConfig = {
   name: "Joben",
-  description: "Joben is the only free AI resume builder you'll ever need. Build ATS-optimized resumes and cover letters that pass the screen and get you the interview. Powered by advanced generative AI.",
+  description: "Joben is an online resume builder with a free ATS checker, AI-assisted editing and cover letters, in Romanian and English.",
   url: "https://joben.eu",
 };
 

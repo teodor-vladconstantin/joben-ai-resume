@@ -38,7 +38,7 @@ export const ATS_SEO_RO = {
       heading: 'Ce este gratuit și ce vine după?',
       paragraphs: [
         'Scanarea, scorul, punctajul pe categorii și prima problemă sunt gratuite și nu cer cont. Limita este o scanare gratuită pe zi. Restul listei de probleme se deschide după ce introduci un email, iar raportul ajunge în inbox împreună cu până la 2 emailuri ulterioare cu sfaturi pentru CV, de la care te poți dezabona oricând. Emailul este opțional pentru a vedea scorul.',
-        'Planul Gratuit al contului include 1 CV salvat, 5 exporturi PDF, 15 rescrieri AI de puncte și 10 evaluări AI ale CV-ului pe lună. Evaluarea AI completă din cont folosește 5 categorii. Pass Interviu costă $8, plată unică pentru 14 zile de acces Pro, fără reînnoire automată, iar Pro costă $12 pe lună. Prețurile sunt finale, iar furnizorul nu este plătitor de TVA.',
+        'Planul Gratuit al contului include 1 CV salvat, 5 exporturi PDF, 15 rescrieri AI de puncte și 10 evaluări AI ale CV-ului pe lună. Evaluarea AI completă din cont folosește 5 categorii. Pass Interviu costă 39 RON, plată unică pentru 14 zile de acces Pro, fără reînnoire automată, iar Pro costă 59 RON pe lună. Prețurile sunt finale, iar furnizorul nu este plătitor de TVA.',
       ],
     },
     {
@@ -74,7 +74,7 @@ export const ATS_SEO_RO = {
     {
       question: 'Cât costă verificarea?',
       answer:
-        'Scanarea este gratuită, cu o limită de o scanare pe zi. Planurile plătite sunt opționale: Pass Interviu costă $8 pentru 14 zile, iar Pro costă $12 pe lună. Detaliile sunt pe pagina de prețuri.',
+        'Scanarea este gratuită, cu o limită de o scanare pe zi. Planurile plătite sunt opționale: Pass Interviu costă 39 RON pentru 14 zile, iar Pro costă 59 RON pe lună. Detaliile sunt pe pagina de prețuri.',
     },
     {
       question: 'Pot verifica un CV scris în română?',

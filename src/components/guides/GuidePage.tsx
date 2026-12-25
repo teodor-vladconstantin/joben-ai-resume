@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -162,11 +161,10 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">{copy.answerLabel}</p>
           <p className="text-lg leading-relaxed">{content.answer}</p>
         </div>
-        {content.ctaLocation && <AtsScanCta variant="card" location={content.ctaLocation} />}
+        <AtsScanCta variant="card" location={content.ctaLocation ?? 'guide'} />
 
-        {content.sections.map((section, index) => (
-          <Fragment key={section.heading}>
-          <section className="space-y-4">
+        {content.sections.map((section) => (
+          <section key={section.heading} className="space-y-4">
             <h2 className="text-2xl font-bold text-foreground">{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-muted-foreground leading-relaxed">
@@ -203,8 +201,6 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
               </div>
             )}
           </section>
-          {index === 0 && content.ctaLocation && <AtsScanCta variant="card" location={content.ctaLocation} />}
-          </Fragment>
         ))}
 
         <section className="space-y-6">
