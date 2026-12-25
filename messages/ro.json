@@ -366,6 +366,11 @@
     ]
   },
   "AtsChecker": {
+    "unreadableHelp": {
+      "tip": "Deschide CV-ul în Word sau Google Docs, exportă-l din nou ca PDF ori DOCX și încarcă fișierul nou. Dacă ai doar imaginea, poți porni de la zero:",
+      "builder": "Creează CV-ul în Joben",
+      "templates": "Descarcă un șablon Word"
+    },
     "eyebrow": "Evaluator CV ATS Gratuit",
     "heading": "Evaluator CV ATS Gratuit: Fără Cont Necesar",
     "subheading": "Analiză AI a CV-ului tău în câteva secunde. Primești un scor gratuit de la 0 la 100, o analiză pe 4 categorii și soluții concrete.",
@@ -401,7 +406,7 @@
       "networkScan": "Nu am putut contacta scanner-ul. Verifică-ți conexiunea și încearcă din nou.",
       "emailGeneric": "Nu am putut trimite raportul. Încearcă din nou.",
       "emailNetwork": "Nu am putut contacta serverul. Verifică-ți conexiunea și încearcă din nou.",
-      "unreadable": "Nu am putut citi textul din fișier. Încarcă un PDF sau DOCX cu text selectabil."
+      "unreadable": "Nu am putut citi textul din fișier. Probabil este o imagine sau un CV scanat."
     },
     "wantRewriting": "Vrei rescriere automată a punctelor slabe?",
     "proPrice": "59 RON",
@@ -671,6 +676,7 @@
     "redirectingToCheckout": "Te redirecționăm către plata securizată...",
     "somethingWentWrong": "Ceva nu a mers bine. Încearcă din nou.",
     "manageBilling": "Gestionează Facturarea",
+    "passPitch": "Pass-ul costă 39 RON, o singură plată, fără reînnoire. Primești 14 zile de Pro: până la 3 CV-uri salvate și exporturi PDF nelimitate.",
     "upgradeToPro": "Treci la Pro",
     "buyPass": "Pass 14 zile (39 RON)",
     "alreadyActive": "Planul acesta este deja activ pe contul tău.",

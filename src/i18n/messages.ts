@@ -223,6 +223,7 @@ export type Messages = {
     somethingWentWrong: string
     manageBilling: string
     upgradeToPro: string
+    passPitch: string
   }
   Dashboard: {
     greetingMorning: string

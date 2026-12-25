@@ -137,6 +137,7 @@ export function FreeAtsCheckerClient() {
   const [isScanning, setIsScanning] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isRateLimited, setIsRateLimited] = useState(false)
+  const [isUnreadable, setIsUnreadable] = useState(false)
   const [result, setResult] = useState<AtsResult | null>(null)
   const [scanId, setScanId] = useState<string | null>(null)
   const [emailSentTo, setEmailSentTo] = useState<string | null>(null)
@@ -209,6 +210,7 @@ export function FreeAtsCheckerClient() {
 
   function handleFile(selected: File) {
     setError(null)
+    setIsUnreadable(false)
     setIsRateLimited(false)
 
     const extension = getExtension(selected.name)
@@ -288,6 +290,11 @@ export function FreeAtsCheckerClient() {
             reason: response.status === 422 ? 'no_readable_text' : 'server',
           })
           setError(serverError(payload, t(unreadable ? 'errors.unreadable' : 'errors.generic')))
+          if (response.status === 422) {
+            // The same file can only fail again: drop it and offer a way forward.
+            setFile(null)
+            setIsUnreadable(true)
+          }
         }
         setIsScanning(false)
         return
@@ -603,7 +610,20 @@ export function FreeAtsCheckerClient() {
         )}
       </div>
 
-      {error && <p className="text-sm font-medium text-foreground mt-4 text-center">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-foreground mt-4 text-center">{error}</p>}
+      {isUnreadable && (
+        <div className="mt-4 rounded-lg border border-border p-4 text-center">
+          <p className="text-sm text-muted-foreground">{t('unreadableHelp.tip')}</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            <AuthAwareSignupLink ctaId="ats_unreadable_builder" className={buttonVariants('primary', 'md')}>
+              {t('unreadableHelp.builder')}
+            </AuthAwareSignupLink>
+            <Link href={locale === 'ro' ? '/sabloane-cv' : '/cv-templates'} className={buttonVariants('outline', 'md')}>
+              {t('unreadableHelp.templates')}
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="mt-6">
         <label htmlFor="ats-check-email" className="block text-sm text-foreground font-medium mb-1.5">

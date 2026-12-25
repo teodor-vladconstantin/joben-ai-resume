@@ -366,6 +366,11 @@
     ]
   },
   "AtsChecker": {
+    "unreadableHelp": {
+      "tip": "Open your resume in Word or Google Docs, export it again as PDF or DOCX and upload the new file. If you only have the image, you can start fresh:",
+      "builder": "Build it in Joben",
+      "templates": "Download a Word template"
+    },
     "eyebrow": "Free ATS Resume Checker",
     "heading": "Free ATS Resume Checker: No Signup Required",
     "subheading": "An AI analysis of your resume in seconds. Get a free 0-100 score, a 4-category breakdown and specific fixes.",
@@ -401,7 +406,7 @@
       "networkScan": "Could not reach the scanner. Check your connection and try again.",
       "emailGeneric": "Could not send the report. Please try again.",
       "emailNetwork": "Could not reach the server. Check your connection and try again.",
-      "unreadable": "We could not read text from this file. Upload a PDF or DOCX with selectable text."
+      "unreadable": "We could not read text from this file. It is probably an image or a scanned resume."
     },
     "wantRewriting": "Want automatic rewriting of your weak points?",
     "proPrice": "59 RON",
@@ -671,6 +676,7 @@
     "redirectingToCheckout": "Redirecting you to secure checkout...",
     "somethingWentWrong": "Something went wrong. Please try again.",
     "manageBilling": "Manage Billing",
+    "passPitch": "The Pass costs 39 RON, paid once, with no renewal. You get 14 days of Pro: up to 3 saved resumes and unlimited PDF exports.",
     "upgradeToPro": "Upgrade to Pro",
     "buyPass": "14-day Pass (39 RON)",
     "alreadyActive": "This plan is already active on your account.",
