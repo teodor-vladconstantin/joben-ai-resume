@@ -55,13 +55,11 @@
   },
   "Home": {
     "heroKeywords": "Verificare CV ATS și creare CV cu AI",
-    "heroPrefix": "CV-ul tău e respins înainte ca un ",
+    "heroPrefix": "Află ce îți scade ",
     "heroRotatingWords": [
-      "Recrutor",
-      "Manager de Angajare",
-      "Robot"
+      "șansele"
     ],
-    "heroSuffix": " să apuce să îl citească.",
+    "heroSuffix": " înainte să trimiți CV-ul.",
     "subheading": "Sistemele de evaluare pot filtra CV-uri formatate greșit, chiar și când candidatul are experiența cerută. Joben îți evaluează CV-ul de la 0 la 100, rescrie cu AI punctele slabe și îți spune exact ce ai de reparat înainte de următoarea aplicație.",
     "cta": "Verifică Scorul ATS. E Gratuit",
     "features": [

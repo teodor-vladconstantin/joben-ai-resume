@@ -55,13 +55,11 @@
   },
   "Home": {
     "heroKeywords": "ATS resume checker and AI resume builder",
-    "heroPrefix": "Your Resume Is Getting Rejected Before a ",
+    "heroPrefix": "Find out what lowers your ",
     "heroRotatingWords": [
-      "Recruiter",
-      "Hiring Manager",
-      "Bot"
+      "chances"
     ],
-    "heroSuffix": " Ever Reads It.",
+    "heroSuffix": " before you send your resume.",
     "subheading": "Screening systems can filter out badly formatted resumes, even when the candidate has the required experience. Joben scores your resume 0-100, rewrites weak bullet points with AI, and tells you exactly what to fix before your next application.",
     "cta": "Check My ATS Score. It's Free",
     "features": [
