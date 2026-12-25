@@ -8,6 +8,7 @@ import posthog from 'posthog-js'
 import { Card } from '@/components/ui/Card'
 import { Progress } from '@/components/ui/progress'
 import { buttonVariants } from '@/components/ui/Button'
+import { AppLink } from '@/components/ui/AppLink'
 import { AuthAwareSignupLink } from '@/components/ui/AuthAwareSignupLink'
 import { ResumeScoreHero } from '@/components/landing/ResumeScoreHero'
 import { PlanCta } from '@/components/pricing/PlanCta'
@@ -128,6 +129,7 @@ export function FreeAtsCheckerClient() {
   const serverError = useServerError()
   const locale = useLocale()
   const tGrade = useTranslations('Grade')
+  const tBilling = useTranslations('Billing')
   const { isLoaded, isSignedIn } = useAuth()
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -137,6 +139,7 @@ export function FreeAtsCheckerClient() {
   const [isScanning, setIsScanning] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isRateLimited, setIsRateLimited] = useState(false)
+  const [isUnreadable, setIsUnreadable] = useState(false)
   const [result, setResult] = useState<AtsResult | null>(null)
   const [scanId, setScanId] = useState<string | null>(null)
   const [emailSentTo, setEmailSentTo] = useState<string | null>(null)
@@ -209,6 +212,7 @@ export function FreeAtsCheckerClient() {
 
   function handleFile(selected: File) {
     setError(null)
+    setIsUnreadable(false)
     setIsRateLimited(false)
 
     const extension = getExtension(selected.name)
@@ -288,6 +292,11 @@ export function FreeAtsCheckerClient() {
             reason: response.status === 422 ? 'no_readable_text' : 'server',
           })
           setError(serverError(payload, t(unreadable ? 'errors.unreadable' : 'errors.generic')))
+          if (response.status === 422) {
+            // The same file can only fail again: drop it and offer a way forward.
+            setFile(null)
+            setIsUnreadable(true)
+          }
         }
         setIsScanning(false)
         return
@@ -496,15 +505,20 @@ export function FreeAtsCheckerClient() {
           radius="lg"
           className="p-6 text-center"
           onClickCapture={(event) => {
-            if (isCtaClick(event)) posthog.capture('ats_result_cta_clicked', { cta: 'pro', scanId, score: result.overall_score })
+            if (isCtaClick(event)) posthog.capture('ats_result_cta_clicked', { cta: 'pass', scanId, score: result.overall_score })
           }}
         >
           <p className="text-foreground font-semibold">{t('wantRewriting')}</p>
           <p className="mt-2">
-            <span className="text-2xl text-foreground font-bold">{t('proPrice')}</span>
-            <span className="text-muted-foreground"> {t('proPricePeriod')}</span>
+            <span className="text-2xl text-foreground font-bold">{t('passPrice')}</span>
+            <span className="mt-1 block text-sm text-muted-foreground">{t('passPricePeriod')}</span>
           </p>
-          <PlanCta plan="pro" label={t(`ctaByCategory.${CATEGORY_TO_MESSAGE_KEY[worstCategory]}.cta`)} className={`mt-4 inline-flex ${buttonVariants('secondary', 'md')}`} />
+          <PlanCta plan="pass_14d" label={tBilling('buyPass')} className={`mt-4 inline-flex ${buttonVariants('secondary', 'md')}`} />
+          <p className="mt-3 text-sm">
+            <AppLink href="/pricing" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              {t('seeAllPlans')}
+            </AppLink>
+          </p>
         </Card>
 
         <div className="text-center">
@@ -603,7 +617,20 @@ export function FreeAtsCheckerClient() {
         )}
       </div>
 
-      {error && <p className="text-sm font-medium text-foreground mt-4 text-center">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-foreground mt-4 text-center">{error}</p>}
+      {isUnreadable && (
+        <div className="mt-4 rounded-lg border border-border p-4 text-center">
+          <p className="text-sm text-muted-foreground">{t('unreadableHelp.tip')}</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            <AuthAwareSignupLink ctaId="ats_unreadable_builder" className={buttonVariants('primary', 'md')}>
+              {t('unreadableHelp.builder')}
+            </AuthAwareSignupLink>
+            <Link href={locale === 'ro' ? '/sabloane-cv' : '/cv-templates'} className={buttonVariants('outline', 'md')}>
+              {t('unreadableHelp.templates')}
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="mt-6">
         <label htmlFor="ats-check-email" className="block text-sm text-foreground font-medium mb-1.5">

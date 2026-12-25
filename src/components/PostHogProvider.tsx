@@ -21,8 +21,10 @@ function PostHogIdentify() {
       posthog.identify(user.id, isInternalUser ? { is_internal_user: true } : undefined)
     } else if (isSignedIn === false) {
       // Clears the distinct_id so the next anonymous visitor on this device
-      // isn't attributed to the user who just signed out.
-      posthog.reset()
+      // isn't attributed to the user who just signed out. Only after an
+      // identified session (Clerk ids start with `user_`): resetting on every
+      // signed-out page load split one visitor into several persons.
+      if (posthog.get_distinct_id()?.startsWith('user_')) posthog.reset()
     }
   }, [isSignedIn, user])
 

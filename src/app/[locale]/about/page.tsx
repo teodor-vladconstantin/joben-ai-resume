@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
   const messages = (await getMessages({ locale })) as unknown as Messages
-  const { Common, Home: home, About: about } = messages
+  const { Common, Home: home, About: about, Pricing: pricing } = messages
   const { founder } = about
 
   const jsonLd = {
@@ -105,6 +105,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="max-w-2xl space-y-8 leading-relaxed text-muted-foreground">
               <p className="text-lg text-foreground">{founder.lead}</p>
               <div className="space-y-3">
+                <h3 className="text-lg font-semibold text-foreground">{founder.productHeading}</h3>
+                <p>{founder.productBody}</p>
+              </div>
+              <div className="space-y-3">
                 <h3 className="text-lg font-semibold text-foreground">{founder.scoreHeading}</h3>
                 <p>{founder.scoreBody}</p>
                 <ul className="list-disc space-y-1 pl-5">
@@ -117,6 +121,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <div className="space-y-3">
                 <h3 className="text-lg font-semibold text-foreground">{founder.freeHeading}</h3>
                 <p>{founder.freeBody}</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-lg font-semibold text-foreground">{founder.pricesHeading}</h3>
+                <ul className="list-disc space-y-1 pl-5">
+                  {pricing.plans.map((plan) => (
+                    <li key={plan.name}>
+                      {plan.name}: {plan.price} {plan.pricePeriod}
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="space-y-3">
                 <h3 className="text-lg font-semibold text-foreground">{founder.feedbackHeading}</h3>

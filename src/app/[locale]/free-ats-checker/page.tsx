@@ -104,8 +104,8 @@ export default async function FreeAtsCheckerPage({ params }: { params: Promise<{
       <JsonLd data={jsonLd} />
       <Navbar />
 
-      <main className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pt-32 pb-24">
-        <div className="text-center mb-12">
+      <main className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pt-24 pb-24">
+        <div className="text-center mb-8">
           <Eyebrow>{atsChecker.eyebrow}</Eyebrow>
           <h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
             {atsChecker.heading}
@@ -113,12 +113,12 @@ export default async function FreeAtsCheckerPage({ params }: { params: Promise<{
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-lg">
             {atsChecker.subheading}
           </p>
-          {isRo && (
-            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">{ATS_SEO_RO.answer}</p>
-          )}
         </div>
 
         <FreeAtsCheckerClient />
+        {isRo && (
+          <p className="mt-8 text-center text-muted-foreground max-w-2xl mx-auto leading-relaxed">{ATS_SEO_RO.answer}</p>
+        )}
         {keywordsGuide && (
           <p className="mt-8 text-center text-sm text-muted-foreground">
             {isRo ? 'Nu știi ce cuvinte cheie să pui în CV? ' : 'Not sure which keywords your resume needs? '}

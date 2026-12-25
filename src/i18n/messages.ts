@@ -93,6 +93,10 @@ export type Messages = {
     heading: string
     subheading: string
     vatNote: string
+    paymentNote: string
+    refundsLink: string
+    contactLink: string
+    notIncluded: string
     plans: {
       name: string
       description: string
@@ -101,6 +105,8 @@ export type Messages = {
       features: string[]
       excludedFeatures: string[]
       cta: string
+      /** Renewal terms, shown right under the button. Absent on the free plan. */
+      terms?: string
       badge?: string
     }[]
   }
@@ -125,8 +131,9 @@ export type Messages = {
     stepOf: string
     appCta: string
     wantRewriting: string
-    proPrice: string
-    proPricePeriod: string
+    passPrice: string
+    passPricePeriod: string
+    seeAllPlans: string
     whatToFix: string
     reportSentTo: string
     sendDifferentEmail: string
@@ -186,6 +193,9 @@ export type Messages = {
     founder: {
       title: string
       lead: string
+      productHeading: string
+      productBody: string
+      pricesHeading: string
       scoreHeading: string
       scoreBody: string
       toolsBody: string
@@ -223,6 +233,7 @@ export type Messages = {
     somethingWentWrong: string
     manageBilling: string
     upgradeToPro: string
+    passPitch: string
   }
   Dashboard: {
     greetingMorning: string

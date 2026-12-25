@@ -19,6 +19,8 @@ export interface GuideSection {
   items?: string[]
   /** Rendered as a table after the paragraphs and items. */
   table?: { headers: string[]; rows: string[][] }
+  /** Internal links after the section; locale-less paths. */
+  links?: { label: string; href: string }[]
 }
 
 export interface GuideContent {
@@ -32,7 +34,7 @@ export interface GuideContent {
   sections: GuideSection[]
   /** Rendered visibly AND emitted as FAQPage JSON-LD. */
   faq: { question: string; answer: string }[]
-  /** Shows the AtsScanCta card under the direct answer and after the first section. */
+  /** Analytics location of the AtsScanCta card under the direct answer (default: 'guide'). */
   ctaLocation?: AtsCtaLocation
 }
 

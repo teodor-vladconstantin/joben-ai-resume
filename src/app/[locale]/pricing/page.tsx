@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { Check, X } from 'lucide-react'
 import { Metadata } from 'next'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
+import { AppLink } from '@/components/ui/AppLink'
 import { Navbar } from '@/components/ui/Navbar'
 import { buttonVariants } from '@/components/ui/Button'
 import { PlanCta } from '@/components/pricing/PlanCta'
@@ -94,15 +95,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     <div className="min-h-screen bg-background text-foreground">
       <JsonLd data={jsonLd} />
       <TrackOnView event="pricing_viewed" />
-      <Suspense fallback={null}>
-        <AutoResumeCheckout />
-      </Suspense>
       <Navbar />
 
       <main>
         <PageHero eyebrow="Joben" title={pricing.heading} intro={pricing.subheading} />
         <section className="py-12 sm:py-16">
           <div className={wrap}>
+            <Suspense fallback={null}>
+              <AutoResumeCheckout />
+            </Suspense>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
               {pricing.plans.map((plan, index) => {
                 const meta = pricingPlanMeta[index]
@@ -135,6 +136,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                       {plan.excludedFeatures.map((feature, fIndex) => (
                         <li key={`excluded-${fIndex}`} className="flex items-start gap-2 text-sm text-muted-foreground line-through">
                           <X size={16} className="mt-0.5 shrink-0" aria-hidden />
+                          <span className="sr-only">{pricing.notIncluded}</span>
                           {feature}
                         </li>
                       ))}
@@ -144,11 +146,16 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                       plan={meta.planId}
                       className={cn('w-full text-center', buttonVariants(meta.isPrimary ? 'primary' : 'outline', 'md'))}
                     />
+                    {plan.terms ? <p className="mt-3 text-center text-xs text-muted-foreground">{plan.terms}</p> : null}
                   </div>
                 )
               })}
             </div>
-            <p className="mt-6 text-center text-sm text-muted-foreground">{pricing.vatNote}</p>
+            <p className="mt-6 text-center text-sm text-muted-foreground">{pricing.vatNote} {pricing.paymentNote}</p>
+            <p className="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+              <AppLink href="/refunds" className="underline underline-offset-4 hover:text-primary">{pricing.refundsLink}</AppLink>
+              <AppLink href="/contact" className="underline underline-offset-4 hover:text-primary">{pricing.contactLink}</AppLink>
+            </p>
           </div>
         </section>
       </main>

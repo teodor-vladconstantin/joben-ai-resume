@@ -1,9 +1,14 @@
 // Guides 2-5. See guides.ts for the model. Copy rules: no em dashes, no "X, not Y" phrasing.
+import type { AppLocale } from '@/i18n/routing'
 import type { Guide } from './guides'
+import { SEO_JOBS, coverLetterPath } from './seo-jobs'
 import { MORE_GUIDES_B } from './guides-more-b'
 import { MORE_GUIDES_C } from './guides-more-c'
 import { MORE_GUIDES_D } from './guides-more-d'
 import { MORE_GUIDES_E } from './guides-more-e'
+
+const coverLetterLinks = (locale: AppLocale) =>
+  SEO_JOBS.map((job) => ({ label: job.title[locale], href: coverLetterPath(locale, job) }))
 
 const A: Guide[] = [
   {
@@ -240,16 +245,31 @@ const A: Guide[] = [
   },
   {
     datePublished: '2026-10-16',
-    dateModified: '2026-10-16',
+    dateModified: '2026-12-25',
     content: {
       ro: {
         slug: 'cv-in-engleza-pentru-job-in-strainatate',
-        title: 'CV în engleză pentru un job în străinătate',
+        title: 'CV în engleză: model și traducerea secțiunilor',
         description:
-          'Cum adaptezi un CV românesc pentru piețele străine: traducerea titlurilor, formatul datelor, poza, datele personale și greșelile frecvente.',
+          'Model de CV în engleză de completat, titlurile secțiunilor traduse și ce schimbi față de CV-ul românesc: poza, datele personale, formatul datelor.',
         answer:
           'Un CV în engleză pentru străinătate se scrie ca un resume: fără poză, fără data nașterii și fără stare civilă, cu rezultate cuantificate, titluri standard de secțiuni și verbe de acțiune. Nu traduce cuvânt cu cuvânt CV-ul românesc. Rescrie punctele ca realizări și verifică cerințele fiecărei țări.',
         sections: [
+          {
+            heading: 'Model de CV în engleză de completat',
+            paragraphs: [
+              'Păstrează ordinea de mai jos și înlocuiește parantezele cu datele tale. Același model există ca fișier Word, în engleză, pe pagina de modele.',
+            ],
+            items: [
+              '[Full name], [job title], [city, country], [phone], [email], [LinkedIn]',
+              'Professional Summary: [Job title] with [number] years of experience in [field]. Skilled in [two skills from the posting]. [One measurable result].',
+              'Work Experience: [Job title], [Company], [City], [Mon YYYY] - [Mon YYYY]. [Action verb] [what you did], which [result with a number].',
+              'Education: [Degree], [University], [YYYY] - [YYYY]',
+              'Skills: [skill from the posting], [tool], [tool]',
+              'Languages: Romanian (native), English ([B2, C1 or C2])',
+            ],
+            links: [{ label: 'Descarcă modelul de CV în engleză (Word)', href: '/sabloane-cv' }],
+          },
           {
             heading: 'Ce diferă între un CV românesc și un resume englezesc?',
             paragraphs: [
@@ -367,16 +387,28 @@ const A: Guide[] = [
   },
   {
     datePublished: '2026-10-16',
-    dateModified: '2026-10-16',
+    dateModified: '2026-12-25',
     content: {
       ro: {
         slug: 'structura-scrisorii-de-intentie',
-        title: 'Cum scrii o scrisoare de intenție în 4 paragrafe',
+        title: 'Scrisoare de intenție: model și structură',
         description:
-          'Structura unei scrisori de intenție care se citește: formula de deschidere, dovada, potrivirea cu firma și încheierea, cu exemple și greșeli de evitat.',
+          'Model de scrisoare de intenție de copiat și completat, structura în 4 paragrafe, formule de încheiere și modele pe meserii: contabil, inginer software, recrutor.',
         answer:
           'O scrisoare de intenție bună are o jumătate de pagină și patru părți: deschiderea cu postul și motivul, dovada cu o realizare măsurabilă, potrivirea cu firma și o încheiere cu pasul următor. Scrie-o pentru fiecare post, cu numele companiei și cu cel puțin un detaliu din anunț.',
         sections: [
+          {
+            heading: 'Model de scrisoare de intenție de completat',
+            paragraphs: [
+              'Copiază textul în Word sau Google Docs și înlocuiește tot ce este între paranteze pătrate cu informațiile tale reale.',
+              'Bună ziua, [numele persoanei sau „echipa de recrutare”],',
+              'Aplic pentru postul de [titlul postului], publicat pe [site-ul sau sursa]. Mă interesează [numele companiei] pentru că [un motiv concret: un produs, un proiect, un detaliu din anunț].',
+              'În rolul de [postul tău actual sau cel mai recent] la [companie], am [ce ai făcut tu, cu un verb de acțiune], iar rezultatul a fost [cifră sau efect concret]. Am lucrat cu [două competențe sau unelte cerute în anunț].',
+              'Anunțul cere [o cerință importantă]. Am aplicat-o când [situația, pe scurt], așa că pot contribui de la început la [o responsabilitate din anunț].',
+              'Sunt disponibil(ă) pentru un interviu [perioada] și pot începe de la [data]. Vă mulțumesc pentru timpul acordat.',
+              'Cu stimă, [Nume și prenume], [telefon], [email]',
+            ],
+          },
           {
             heading: 'Cât de lungă trebuie să fie scrisoarea?',
             paragraphs: [
@@ -405,7 +437,19 @@ const A: Guide[] = [
             heading: 'Cum închei scrisoarea?',
             paragraphs: [
               'Încheie cu disponibilitatea ta pentru un interviu și cu mulțumirea pentru timp. Un singur rând, politicos și direct. Semnează cu numele complet și cu datele de contact.',
+              'Formule de încheiere pe care le poți folosi:',
             ],
+            items: [
+              '„Cu stimă,” pentru instituții publice, bănci și companii formale.',
+              '„Cu considerație,” când scrii unui director sau unei persoane pe care nu o cunoști.',
+              '„Vă mulțumesc și aștept cu interes răspunsul dumneavoastră,” potrivită pentru majoritatea anunțurilor.',
+              '„Toate cele bune,” pentru firme mici sau startup-uri cu un anunț scris relaxat.',
+            ],
+          },
+          {
+            heading: 'Modele de scrisoare de intenție pe meserii',
+            paragraphs: ['Fiecare pagină are o scrisoare completă, cu exemple din domeniul respectiv.'],
+            links: coverLetterLinks('ro'),
           },
         ],
         faq: [
@@ -427,12 +471,24 @@ const A: Guide[] = [
       },
       en: {
         slug: 'cover-letter-structure',
-        title: 'How to write a cover letter in 4 paragraphs',
+        title: 'Cover letter template and structure, 4 paragraphs',
         description:
           'The structure of a cover letter that gets read: the opening, the proof, the fit with the company and the close, with examples and mistakes to avoid.',
         answer:
           'A good cover letter runs half a page across four parts: an opening with the role and your reason, proof with one measurable achievement, the fit with the company and a close with the next step. Write it per role, with the company name and at least one detail from the posting.',
         sections: [
+          {
+            heading: 'Cover letter template to fill in',
+            paragraphs: [
+              'Copy the text into Word or Google Docs and replace everything in square brackets with your own real details.',
+              'Dear [name of the person, or "hiring team"],',
+              'I am applying for the [job title] role posted on [site or source]. I am interested in [company name] because [one concrete reason: a product, a project, a detail from the posting].',
+              'As [your current or most recent role] at [company], I [what you did, starting with an action verb], and the result was [a number or a concrete effect]. I worked with [two skills or tools the posting asks for].',
+              'The posting asks for [an important requirement]. I applied it when [the situation, in brief], so I can contribute early to [a responsibility from the posting].',
+              'I am available for an interview [period] and can start from [date]. Thank you for your time.',
+              'Kind regards, [Full name], [phone], [email]',
+            ],
+          },
           {
             heading: 'How long should a cover letter be?',
             paragraphs: [
@@ -462,6 +518,11 @@ const A: Guide[] = [
             paragraphs: [
               'Close with your availability for an interview and thanks for the time. One polite, direct line. Sign with your full name and contact details.',
             ],
+          },
+          {
+            heading: 'Cover letter examples by job',
+            paragraphs: ['Each page has a complete letter with examples from that field.'],
+            links: coverLetterLinks('en'),
           },
         ],
         faq: [

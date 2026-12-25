@@ -284,6 +284,10 @@
     "heading": "Simple, transparent pricing",
     "subheading": "Start free. Upgrade to monthly Pro or get the one-time 14-day Pass for an intensive job search.",
     "vatNote": "Final prices. The provider is not registered for VAT.",
+    "paymentNote": "Payment runs through Stripe, on their secure page.",
+    "refundsLink": "Refunds and withdrawal",
+    "contactLink": "Have a question? Write to us",
+    "notIncluded": "Not included:",
     "plans": [
       {
         "name": "Free",
@@ -302,8 +306,7 @@
         ],
         "excludedFeatures": [
           "Priority email support",
-          "Save up to 3 CVs",
-          "Full template library"
+          "Save up to 3 CVs"
         ],
         "cta": "Start Free"
       },
@@ -325,6 +328,7 @@
         ],
         "excludedFeatures": [],
         "cta": "Get 14-Day Pass",
+        "terms": "One-time payment, no automatic renewal.",
         "badge": "One-time, 14 days"
       },
       {
@@ -343,7 +347,8 @@
           "Priority email support"
         ],
         "excludedFeatures": [],
-        "cta": "Upgrade to Pro"
+        "cta": "Upgrade to Pro",
+        "terms": "Renews monthly at 59 RON. Cancel anytime in Settings."
       },
       {
         "name": "Recruiting Plan",
@@ -357,15 +362,20 @@
           "300 resume-tailoring runs (CV vs JD) / month",
           "1,000 AI bullet rewrites / month",
           "Unlimited PDF exports",
-          "Full template library access",
           "Priority email support"
         ],
         "excludedFeatures": [],
-        "cta": "Get Recruiting Plan"
+        "cta": "Get Recruiting Plan",
+        "terms": "Renews every 6 months at 299 RON. Cancel anytime in Settings."
       }
     ]
   },
   "AtsChecker": {
+    "unreadableHelp": {
+      "tip": "Open your resume in Word or Google Docs, export it again as PDF or DOCX and upload the new file. If you only have the image, you can start fresh:",
+      "builder": "Build it in Joben",
+      "templates": "Download a Word template"
+    },
     "eyebrow": "Free ATS Resume Checker",
     "heading": "Free ATS Resume Checker: No Signup Required",
     "subheading": "An AI analysis of your resume in seconds. Get a free 0-100 score, a 4-category breakdown and specific fixes.",
@@ -401,11 +411,12 @@
       "networkScan": "Could not reach the scanner. Check your connection and try again.",
       "emailGeneric": "Could not send the report. Please try again.",
       "emailNetwork": "Could not reach the server. Check your connection and try again.",
-      "unreadable": "We could not read text from this file. Upload a PDF or DOCX with selectable text."
+      "unreadable": "We could not read text from this file. It is probably an image or a scanned resume."
     },
     "wantRewriting": "Want automatic rewriting of your weak points?",
-    "proPrice": "59 RON",
-    "proPricePeriod": "/month",
+    "passPrice": "39 RON",
+    "passPricePeriod": "one-time, 14 days of Pro, no renewal",
+    "seeAllPlans": "See all plans",
     "whatToFix": "What to fix",
     "reportSentTo": "Report sent to {email}.",
     "sendDifferentEmail": "Send to a different email",
@@ -457,6 +468,7 @@
     "heading": "Create your free account",
     "subheading": "Fix your resume, tailor it to jobs and write cover letters, all in one place.",
     "consentLabel": "I am at least 16 years old and I agree to the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>.",
+    "subheadingCheckout": "Create your account, then go straight to secure payment for the plan you chose.",
     "acceptToContinue": "Tick the box above to continue to the sign-up form.",
     "rateLimited": "Too many attempts from your network. Please try again later."
   },
@@ -620,6 +632,9 @@
     "founder": {
       "title": "Who built Joben",
       "lead": "I'm Teodor Vlad Constantin. I built Joben on my own at 18, with Claude Code.",
+      "productHeading": "What Joben is",
+      "productBody": "Joben is an online tool for resumes and cover letters. You use it before you apply, and you find the job postings on recruitment sites.",
+      "pricesHeading": "What it costs",
       "scoreHeading": "What you get",
       "scoreBody": "Joben scores your resume from 0 to 100. In your account, the score is split into five categories, so you can see where you lose points:",
       "toolsBody": "Then you can rewrite weak points with the help of AI. You can also generate a cover letter for the job you are applying to. Read every generated text and keep only what is true about you.",
@@ -671,8 +686,11 @@
     "redirectingToCheckout": "Redirecting you to secure checkout...",
     "somethingWentWrong": "Something went wrong. Please try again.",
     "manageBilling": "Manage Billing",
+    "passPitch": "The Pass costs 39 RON, paid once, with no renewal. You get 14 days of Pro: up to 3 saved resumes and unlimited PDF exports.",
     "upgradeToPro": "Upgrade to Pro",
     "buyPass": "14-day Pass (39 RON)",
+    "checkoutCancelled": "No payment was made. You can pick up again below at any time.",
+    "closeOffer": "Close offer",
     "alreadyActive": "This plan is already active on your account.",
     "checkoutUnavailable": "Payments are temporarily unavailable. Please try again later.",
     "passSuccess": "Payment received. Your Pro pass is active until {date}.",
@@ -1453,7 +1471,7 @@
       "missingJobDescription": "Add a job description before tailoring.",
       "failed": "Tailor failed: {message}",
       "genericError": "Could not tailor resume.",
-      "upgradeMessage": "Tailor is available on Pro.",
+      "upgradeMessage": "You reached the tailoring limit of your plan. The 14-day Pass and Pro include up to 60 a month.",
       "modalTitle": "AI Resume Tailor",
       "tailoringInProgress": "Tailoring...",
       "applyTailoring": "Apply Tailoring",
@@ -1467,7 +1485,7 @@
       "dailyLimitReached": "Daily limit reached. Try again later.",
       "remainingInWindow": "Remaining in current window: {remaining}/{limit}",
       "resetsAt": "Resets at: {time}",
-      "upgradeMessage": "Bullet rewrite is available on Pro.",
+      "upgradeMessage": "You reached the rewrite limit of your plan. The 14-day Pass and Pro include up to 200 a month.",
       "draftFailed": "Draft generation failed: {message}"
     },
     "summary": {

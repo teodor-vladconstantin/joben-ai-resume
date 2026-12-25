@@ -21,7 +21,7 @@ export default async function Home({ params }: { params: Promise<{ locale: AppLo
   const { locale } = await params
   setRequestLocale(locale)
   const messages = (await getMessages({ locale })) as unknown as Messages
-  const { Common, Home: home, Pricing: pricing, Faq: faq, Footer: footer } = messages
+  const { Common, Home: home, Pricing: pricing, Faq: faq } = messages
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -73,12 +73,12 @@ export default async function Home({ params }: { params: Promise<{ locale: AppLo
 
       <main className="grow pt-16">
         <section id="builder" data-section="Hero" className="border-b border-border">
-          <div className={`${wrap} grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:items-center`}>
+          <div className={`${wrap} grid gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:items-center`}>
             <div>
               <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden /> {lp.pill}
               </p>
-              <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.04em] sm:text-5xl">
                 <span className="mb-4 block text-sm font-semibold tracking-normal text-muted-foreground sm:text-base">{home.heroKeywords}</span>
                 {home.heroPrefix}
                 <span className="text-brand">{accent}</span>
@@ -190,10 +190,9 @@ export default async function Home({ params }: { params: Promise<{ locale: AppLo
         </Section>
 
         <CtaCard title={lp.cta.title} text={lp.cta.text}>
-          <AuthAwareSignupLink ctaId="home_footer" className={buttonVariants('primary', 'lg')}>
-            {footer.ctaPrimary} <ArrowRight />
+          <AuthAwareSignupLink ctaId="home_footer" signedOutHref={atsCheckerPath(locale)} className={buttonVariants('primary', 'lg')}>
+            {home.cta} <ArrowRight />
           </AuthAwareSignupLink>
-          <AppLink href="/dashboard" className={buttonVariants('outline', 'lg')}>{footer.ctaSecondary}</AppLink>
         </CtaCard>
       </main>
     </div>

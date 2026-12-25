@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -108,9 +107,10 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
   const copy = COPY[locale]
   const kind = kindOf(guide)
   const kindCopy = KIND_COPY[kind][locale]
-  const related = guidesOfKind(kind)
-    .filter((g) => g !== guide)
-    .slice(0, 4)
+  // The next four in the list, wrapping around, so every page gets inbound links.
+  const siblings = guidesOfKind(kind)
+  const position = siblings.indexOf(guide)
+  const related = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(0, 4)
   const content = guide.content[locale]
   const path = fullPath(locale, guide)
   const jsonLd = {
@@ -162,11 +162,10 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">{copy.answerLabel}</p>
           <p className="text-lg leading-relaxed">{content.answer}</p>
         </div>
-        {content.ctaLocation && <AtsScanCta variant="card" location={content.ctaLocation} />}
+        <AtsScanCta variant="card" location={content.ctaLocation ?? 'guide'} />
 
-        {content.sections.map((section, index) => (
-          <Fragment key={section.heading}>
-          <section className="space-y-4">
+        {content.sections.map((section) => (
+          <section key={section.heading} className="space-y-4">
             <h2 className="text-2xl font-bold text-foreground">{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-muted-foreground leading-relaxed">
@@ -202,9 +201,18 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
                 </table>
               </div>
             )}
+            {section.links && (
+              <ul className="space-y-2">
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-foreground underline underline-offset-4 hover:text-primary">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
-          {index === 0 && content.ctaLocation && <AtsScanCta variant="card" location={content.ctaLocation} />}
-          </Fragment>
         ))}
 
         <section className="space-y-6">

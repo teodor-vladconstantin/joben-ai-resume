@@ -284,6 +284,14 @@ export async function POST(req: Request) {
         )
       )
     }
+    // Failed reads never reach the completed event below, and the browser only
+    // reports them after consent, so count them here (no file name or content).
+    const captureUnreadable = (reason: 'extraction_failed' | 'too_little_text') =>
+      capturePostHogEvent({
+        distinctId: browserDistinctId ?? `anon:${identity.startsWith('ip:') ? identity.slice(3) : 'unknown'}`,
+        event: 'anonymous_ats_check_failed',
+        properties: { reason, extension },
+      })
     let rawText: string
     try {
       rawText = extension === '.docx'
@@ -299,6 +307,7 @@ export async function POST(req: Request) {
         extension,
         error: message,
       })
+      await captureUnreadable('extraction_failed')
       return withDeviceCookie(
         jsonWithRequestId(
           {
@@ -321,6 +330,7 @@ export async function POST(req: Request) {
     rawText = ''
 
     if (safeResumeText.length < MIN_RESUME_CHARS) {
+      await captureUnreadable('too_little_text')
       return withDeviceCookie(
         jsonWithRequestId(
           { error: clientErrorMessage('invalid_input', 'Could not find enough readable text in this file.') },

@@ -59,6 +59,7 @@ export function UpgradeBanner({ open, message, onClose }: UpgradeBannerProps) {
       <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <p className="text-sm text-foreground/90 font-medium">{message}</p>
+        {isFreePlan ? <p className="mt-1 text-sm text-muted-foreground">{t('passPitch')}</p> : null}
         {error ? <p className="mt-1 text-sm text-foreground border-l-2 border-foreground pl-1.5">{error}</p> : null}
         <div className="mt-2.5 flex flex-wrap gap-2">
           {isFreePlan ? (
@@ -84,6 +85,7 @@ export function UpgradeBanner({ open, message, onClose }: UpgradeBannerProps) {
       <button
         type="button"
         onClick={onClose}
+        aria-label={t('closeOffer')}
         className="text-muted-foreground hover:text-foreground text-xs shrink-0 transition-colors duration-150 ease-out"
       >
         x

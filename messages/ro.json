@@ -284,6 +284,10 @@
     "heading": "Prețuri simple, transparente",
     "subheading": "Începi gratuit. Faci upgrade la Pro lunar sau iei Pass-ul de 14 zile cu plată unică pentru o căutare intensă de job.",
     "vatNote": "Prețuri finale. Furnizorul nu este plătitor de TVA.",
+    "paymentNote": "Plata se face prin Stripe, pe pagina lor securizată.",
+    "refundsLink": "Rambursări și retragere",
+    "contactLink": "Ai o întrebare? Scrie-ne",
+    "notIncluded": "Nu este inclus:",
     "plans": [
       {
         "name": "Gratuit",
@@ -302,8 +306,7 @@
         ],
         "excludedFeatures": [
           "Suport prioritar prin email",
-          "Salvezi până la 3 CV-uri",
-          "Bibliotecă completă de șabloane"
+          "Salvezi până la 3 CV-uri"
         ],
         "cta": "Începe Gratuit"
       },
@@ -325,6 +328,7 @@
         ],
         "excludedFeatures": [],
         "cta": "Ia Pass-ul (39 RON)",
+        "terms": "Plată unică, fără reînnoire automată.",
         "badge": "Plată unică, 14 zile"
       },
       {
@@ -343,7 +347,8 @@
           "Suport prioritar prin email"
         ],
         "excludedFeatures": [],
-        "cta": "Treci la Pro"
+        "cta": "Treci la Pro",
+        "terms": "Se reînnoiește lunar la 59 RON. Anulezi oricând din Setări."
       },
       {
         "name": "Plan Recrutare",
@@ -357,15 +362,20 @@
           "300 adaptări de CV (CV vs job description) / lună",
           "1.000 rescrieri AI de puncte / lună",
           "Exporturi PDF nelimitate",
-          "Acces la biblioteca completă de șabloane",
           "Suport prioritar prin email"
         ],
         "excludedFeatures": [],
-        "cta": "Obține Planul Recrutare"
+        "cta": "Obține Planul Recrutare",
+        "terms": "Se reînnoiește la 6 luni cu 299 RON. Anulezi oricând din Setări."
       }
     ]
   },
   "AtsChecker": {
+    "unreadableHelp": {
+      "tip": "Deschide CV-ul în Word sau Google Docs, exportă-l din nou ca PDF ori DOCX și încarcă fișierul nou. Dacă ai doar imaginea, poți porni de la zero:",
+      "builder": "Creează CV-ul în Joben",
+      "templates": "Descarcă un șablon Word"
+    },
     "eyebrow": "Evaluator CV ATS Gratuit",
     "heading": "Evaluator CV ATS Gratuit: Fără Cont Necesar",
     "subheading": "Analiză AI a CV-ului tău în câteva secunde. Primești un scor gratuit de la 0 la 100, o analiză pe 4 categorii și soluții concrete.",
@@ -401,11 +411,12 @@
       "networkScan": "Nu am putut contacta scanner-ul. Verifică-ți conexiunea și încearcă din nou.",
       "emailGeneric": "Nu am putut trimite raportul. Încearcă din nou.",
       "emailNetwork": "Nu am putut contacta serverul. Verifică-ți conexiunea și încearcă din nou.",
-      "unreadable": "Nu am putut citi textul din fișier. Încarcă un PDF sau DOCX cu text selectabil."
+      "unreadable": "Nu am putut citi textul din fișier. Probabil este o imagine sau un CV scanat."
     },
     "wantRewriting": "Vrei rescriere automată a punctelor slabe?",
-    "proPrice": "59 RON",
-    "proPricePeriod": "/lună",
+    "passPrice": "39 RON",
+    "passPricePeriod": "plată unică, 14 zile de Pro, fără reînnoire",
+    "seeAllPlans": "Vezi toate planurile",
     "whatToFix": "Ce ai de reparat",
     "reportSentTo": "Raport trimis la {email}.",
     "sendDifferentEmail": "Trimite la alt email",
@@ -457,6 +468,7 @@
     "heading": "Creează-ți contul gratuit",
     "subheading": "Îți repari CV-ul, îl adaptezi pentru joburi și scrii scrisori de intenție, totul într-un singur loc.",
     "consentLabel": "Am cel puțin 16 ani și sunt de acord cu <terms>Termenii și Condițiile</terms> și cu <privacy>Politica de Confidențialitate</privacy>.",
+    "subheadingCheckout": "Îți faci contul, apoi ajungi direct la plata securizată pentru planul ales.",
     "acceptToContinue": "Bifează căsuța de mai sus ca să continui la formularul de înregistrare.",
     "rateLimited": "Prea multe încercări din rețeaua ta. Încearcă din nou mai târziu."
   },
@@ -620,6 +632,9 @@
     "founder": {
       "title": "Cine a construit Joben",
       "lead": "Sunt Teodor Vlad Constantin. La 18 ani am construit Joben singur, cu Claude Code.",
+      "productHeading": "Ce este Joben",
+      "productBody": "Joben este un instrument online pentru CV-uri și scrisori de intenție. Îl folosești înainte să aplici, iar anunțurile de job le găsești pe site-urile de recrutare.",
+      "pricesHeading": "Cât costă",
       "scoreHeading": "Ce primești",
       "scoreBody": "Joben notează CV-ul de la 0 la 100. În cont, scorul este împărțit pe cinci categorii, ca să vezi unde pierzi puncte:",
       "toolsBody": "Apoi poți rescrie punctele slabe cu ajutorul AI. Poți genera și o scrisoare de intenție pentru jobul la care aplici. Citește fiecare text generat și păstrează doar ce este adevărat despre tine.",
@@ -671,8 +686,11 @@
     "redirectingToCheckout": "Te redirecționăm către plata securizată...",
     "somethingWentWrong": "Ceva nu a mers bine. Încearcă din nou.",
     "manageBilling": "Gestionează Facturarea",
+    "passPitch": "Pass-ul costă 39 RON, o singură plată, fără reînnoire. Primești 14 zile de Pro: până la 3 CV-uri salvate și exporturi PDF nelimitate.",
     "upgradeToPro": "Treci la Pro",
     "buyPass": "Pass 14 zile (39 RON)",
+    "checkoutCancelled": "Plata nu a fost făcută. Poți relua oricând de mai jos.",
+    "closeOffer": "Închide oferta",
     "alreadyActive": "Planul acesta este deja activ pe contul tău.",
     "checkoutUnavailable": "Plățile sunt temporar indisponibile. Încearcă din nou mai târziu.",
     "passSuccess": "Plata a fost primită. Pass-ul tău Pro este activ până la {date}.",
@@ -1453,7 +1471,7 @@
       "missingJobDescription": "Adaugă o descriere a jobului înainte de adaptare.",
       "failed": "Adaptarea a eșuat: {message}",
       "genericError": "Nu am putut adapta CV-ul.",
-      "upgradeMessage": "Adaptarea e disponibilă pe Pro.",
+      "upgradeMessage": "Ai atins limita de adaptări din planul tău. Pass-ul de 14 zile și Pro includ până la 60 pe lună.",
       "modalTitle": "Adaptare CV cu AI",
       "tailoringInProgress": "Se adaptează...",
       "applyTailoring": "Aplică Adaptarea",
@@ -1467,7 +1485,7 @@
       "dailyLimitReached": "Ai atins limita zilnică. Încearcă din nou mai târziu.",
       "remainingInWindow": "Rămase în fereastra curentă: {remaining}/{limit}",
       "resetsAt": "Se resetează la: {time}",
-      "upgradeMessage": "Rescrierea punctelor e disponibilă pe Pro.",
+      "upgradeMessage": "Ai atins limita de rescrieri din planul tău. Pass-ul de 14 zile și Pro includ până la 200 pe lună.",
       "draftFailed": "Generarea ciornei a eșuat: {message}"
     },
     "summary": {

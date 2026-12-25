@@ -87,11 +87,8 @@ export function hasAtsOptimizationAccess(plan: UserPlan): boolean {
   return PLAN_DEFINITIONS[plan].atsKeywordOptimization
 }
 
-// Only 'recruiting' has this today (per content.ts pricing copy — Free's
-// card explicitly excludes "Full template library", Pro's "Everything in
-// Free, plus" list never mentions templates, only Recruiting's card
-// advertises "Full template library access"). Gating that shows an upgrade
-// prompt on Pro too is intentional, not a bug — matches the actual plan.
+// Only 'recruiting' has this. The editor ships a single template, so the pricing
+// cards no longer advertise a library; add the line back when one exists.
 export function hasFullTemplateLibraryAccess(plan: UserPlan): boolean {
   return PLAN_DEFINITIONS[plan].fullTemplateLibrary
 }
