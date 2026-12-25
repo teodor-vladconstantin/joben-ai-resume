@@ -8,6 +8,7 @@ import posthog from 'posthog-js'
 import { Card } from '@/components/ui/Card'
 import { Progress } from '@/components/ui/progress'
 import { buttonVariants } from '@/components/ui/Button'
+import { AppLink } from '@/components/ui/AppLink'
 import { AuthAwareSignupLink } from '@/components/ui/AuthAwareSignupLink'
 import { ResumeScoreHero } from '@/components/landing/ResumeScoreHero'
 import { PlanCta } from '@/components/pricing/PlanCta'
@@ -128,6 +129,7 @@ export function FreeAtsCheckerClient() {
   const serverError = useServerError()
   const locale = useLocale()
   const tGrade = useTranslations('Grade')
+  const tBilling = useTranslations('Billing')
   const { isLoaded, isSignedIn } = useAuth()
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -503,15 +505,20 @@ export function FreeAtsCheckerClient() {
           radius="lg"
           className="p-6 text-center"
           onClickCapture={(event) => {
-            if (isCtaClick(event)) posthog.capture('ats_result_cta_clicked', { cta: 'pro', scanId, score: result.overall_score })
+            if (isCtaClick(event)) posthog.capture('ats_result_cta_clicked', { cta: 'pass', scanId, score: result.overall_score })
           }}
         >
           <p className="text-foreground font-semibold">{t('wantRewriting')}</p>
           <p className="mt-2">
-            <span className="text-2xl text-foreground font-bold">{t('proPrice')}</span>
-            <span className="text-muted-foreground"> {t('proPricePeriod')}</span>
+            <span className="text-2xl text-foreground font-bold">{t('passPrice')}</span>
+            <span className="mt-1 block text-sm text-muted-foreground">{t('passPricePeriod')}</span>
           </p>
-          <PlanCta plan="pro" label={t(`ctaByCategory.${CATEGORY_TO_MESSAGE_KEY[worstCategory]}.cta`)} className={`mt-4 inline-flex ${buttonVariants('secondary', 'md')}`} />
+          <PlanCta plan="pass_14d" label={tBilling('buyPass')} className={`mt-4 inline-flex ${buttonVariants('secondary', 'md')}`} />
+          <p className="mt-3 text-sm">
+            <AppLink href="/pricing" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              {t('seeAllPlans')}
+            </AppLink>
+          </p>
         </Card>
 
         <div className="text-center">

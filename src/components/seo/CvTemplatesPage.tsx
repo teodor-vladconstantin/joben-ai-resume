@@ -20,7 +20,7 @@ import { routing, type AppLocale } from '@/i18n/routing'
 export const CV_TEMPLATES_SEGMENT: Record<AppLocale, string> = { ro: 'sabloane-cv', en: 'cv-templates' }
 
 const DATE_PUBLISHED = '2026-10-16'
-const DATE_MODIFIED = '2026-10-16'
+const DATE_MODIFIED = '2026-12-25'
 
 const COPY: Record<
   AppLocale,
@@ -50,11 +50,12 @@ const COPY: Record<
 > = {
   ro: {
     eyebrow: 'Șabloane CV',
-    title: 'Șabloane de CV gratuite, optimizate pentru ATS',
+    title: 'Modele de CV în Word, gratuite și ușor de completat',
+    metaTitle: 'Model CV Word gratuit, de descărcat și completat',
     description:
-      'Descarcă gratuit șabloane de CV în format DOCX: clasic, pentru studenți și pentru schimbare de carieră. Pe o coloană, fără tabele, în română și engleză.',
+      'Descarcă gratuit un model de CV în Word (DOCX): clasic, pentru studenți sau pentru schimbare de carieră. Simplu, pe o coloană, în română și în engleză.',
     answer:
-      'Șabloanele de mai jos sunt fișiere DOCX gratuite, pe o singură coloană, fără tabele sau casete de text, cu titluri standard și date de contact în corpul paginii. Le deschizi în Word sau Google Docs, înlocuiești textul dintre paranteze și exporți în PDF cu text selectabil. Fiecare are variantă în română și în engleză.',
+      'Modelele de CV de mai jos sunt fișiere Word (DOCX) gratuite, pe o singură coloană, fără tabele sau casete de text, cu titluri standard și date de contact în corpul paginii. Le deschizi în Word sau Google Docs, înlocuiești textul dintre paranteze și exporți în PDF cu text selectabil. Fiecare are variantă în română și în engleză.',
     updated: 'Actualizat',
     bestFor: 'Se potrivește pentru',
     includes: 'Secțiuni incluse',
@@ -77,6 +78,11 @@ const COPY: Record<
       {
         question: 'Sunt șabloanele gratuite?',
         answer: 'Da. Le descarci fără cont și le poți folosi pentru orice candidatură.',
+      },
+      {
+        question: 'Sunt modele de CV Europass?',
+        answer:
+          'Sunt modele simple, cu structură proprie. Dacă anunțul cere explicit formatul Europass, îl completezi gratuit pe site-ul oficial, europass.europa.eu.',
       },
       {
         question: 'De ce nu au design elaborat?',

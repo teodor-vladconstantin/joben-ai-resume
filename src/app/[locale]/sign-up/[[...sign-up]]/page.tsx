@@ -101,6 +101,7 @@ function SignUpContent() {
   const pathname = usePathname()
   const locale = useLocale() as AppLocale
   const returnBackUrl = sanitizeReturnBackUrl(searchParams.get('redirect_url'), `/${locale}/dashboard`)
+  const subheading = t(returnBackUrl.includes('startCheckout=') ? 'subheadingCheckout' : 'subheading')
   const [checked, setChecked] = useState(false)
   const [accepted, setAccepted] = useState(false)
   const [checkedStorage, setCheckedStorage] = useState(false)
@@ -197,14 +198,14 @@ function SignUpContent() {
   // on the checkbox again could strand a user mid-flow.
   if (pathname !== `/${locale}/sign-up`) {
     return (
-      <AuthShell eyebrow={t('eyebrow')} heading={t('heading')} subheading={t('subheading')}>
+      <AuthShell eyebrow={t('eyebrow')} heading={t('heading')} subheading={subheading}>
         {signUp}
       </AuthShell>
     )
   }
 
   return (
-    <AuthShell eyebrow={t('eyebrow')} heading={t('heading')} subheading={t('subheading')}>
+    <AuthShell eyebrow={t('eyebrow')} heading={t('heading')} subheading={subheading}>
       <div className="space-y-6">
         <label className="flex items-start gap-3 border border-border bg-card p-4 text-sm text-foreground">
           <input

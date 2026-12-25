@@ -85,6 +85,7 @@ export function UpgradeBanner({ open, message, onClose }: UpgradeBannerProps) {
       <button
         type="button"
         onClick={onClose}
+        aria-label={t('closeOffer')}
         className="text-muted-foreground hover:text-foreground text-xs shrink-0 transition-colors duration-150 ease-out"
       >
         x

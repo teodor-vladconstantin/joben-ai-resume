@@ -107,9 +107,10 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
   const copy = COPY[locale]
   const kind = kindOf(guide)
   const kindCopy = KIND_COPY[kind][locale]
-  const related = guidesOfKind(kind)
-    .filter((g) => g !== guide)
-    .slice(0, 4)
+  // The next four in the list, wrapping around, so every page gets inbound links.
+  const siblings = guidesOfKind(kind)
+  const position = siblings.indexOf(guide)
+  const related = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(0, 4)
   const content = guide.content[locale]
   const path = fullPath(locale, guide)
   const jsonLd = {
@@ -199,6 +200,17 @@ export function GuidePage({ locale, guide }: { locale: AppLocale; guide: Guide }
                   </tbody>
                 </table>
               </div>
+            )}
+            {section.links && (
+              <ul className="space-y-2">
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-foreground underline underline-offset-4 hover:text-primary">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
         ))}

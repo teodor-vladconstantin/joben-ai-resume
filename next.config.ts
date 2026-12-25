@@ -212,6 +212,10 @@ const nextConfig: NextConfig = {
       },
       ...cvRedirects,
       // English cover letters moved from the Romanian segment to /cover-letter.
+      // No hub page for cover letters: the section root leads to the guide that lists every model.
+      // Temporary, so a real hub can take the URL later.
+      { source: '/ro/scrisoare-intentie', destination: '/ro/ghiduri/structura-scrisorii-de-intentie', permanent: false },
+      { source: '/en/cover-letter', destination: '/en/guides/cover-letter-structure', permanent: false },
       { source: '/en/scrisoare-intentie/:slug', destination: '/en/cover-letter/:slug', statusCode: 301 as const },
       { source: '/:locale(ro|en)/cv/:path*', destination: '/:locale/resume-examples', statusCode: 301 as const },
       // The instant checker was folded into the single ATS checker (lead magnet).

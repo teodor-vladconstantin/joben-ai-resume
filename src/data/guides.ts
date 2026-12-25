@@ -19,6 +19,8 @@ export interface GuideSection {
   items?: string[]
   /** Rendered as a table after the paragraphs and items. */
   table?: { headers: string[]; rows: string[][] }
+  /** Internal links after the section; locale-less paths. */
+  links?: { label: string; href: string }[]
 }
 
 export interface GuideContent {

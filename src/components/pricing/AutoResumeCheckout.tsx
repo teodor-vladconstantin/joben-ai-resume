@@ -38,6 +38,15 @@ export function AutoResumeCheckout() {
     startCheckout(requestedPlan, locale).catch((err) => setError(t(checkoutErrorKey(err))))
   }, [isLoaded, isSignedIn, requestedPlan, locale, t, router, pathname])
 
+  // Back from Stripe without paying (cancel_url in /api/billing/checkout).
+  if (searchParams.get('upgrade') === 'cancelled') {
+    return (
+      <p role="status" className="mb-8 rounded-lg border border-border bg-card p-4 text-center text-sm">
+        {t('checkoutCancelled')}
+      </p>
+    )
+  }
+
   if (!isPaidPlan(requestedPlan) || (isLoaded && !isSignedIn)) return null
 
   return (

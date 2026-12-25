@@ -174,7 +174,8 @@ function StickyMobile() {
   const { isSignedIn } = useAuth()
   const { href, track } = useCtaHref('sticky')
   const onChecker = pathname === '/free-ats-checker' || pathname === '/verificare-cv-ats'
-  if (onChecker || isAppPath(pathname) || isSignedIn) return null
+  // On /pricing the bar would cover the plan buttons with a competing one.
+  if (onChecker || pathname === '/pricing' || isAppPath(pathname) || isSignedIn) return null
   return (
     <>
       {/* In-flow spacer so the fixed bar never covers the footer. */}

@@ -22,6 +22,19 @@ describe('14-day pass price', () => {
     expect(copy).not.toMatch(/\$\d/)
   })
 
+  it('states the renewal price under each paid plan, matching the card', () => {
+    for (const messages of [ro, en]) {
+      messages.Pricing.plans.forEach((plan, i) => {
+        const terms = 'terms' in plan ? plan.terms : undefined
+        const { planId } = pricingPlanMeta[i]
+        if (!planId) expect(terms).toBeUndefined()
+        else if (planId === 'pass_14d') expect(terms).toMatch(/fără reînnoire|no automatic renewal/)
+        else expect(terms).toContain(plan.price)
+      })
+      expect(messages.AtsChecker.passPrice).toBe(`${PASS_14D_PRICE_BANI / 100} RON`)
+    }
+  })
+
   it('keeps pricing plan copy aligned with pricingPlanMeta', () => {
     expect(ro.Pricing.plans).toHaveLength(pricingPlanMeta.length)
     expect(en.Pricing.plans).toHaveLength(pricingPlanMeta.length)
