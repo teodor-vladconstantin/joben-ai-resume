@@ -6,7 +6,7 @@ import posthog from 'posthog-js'
 import { Link, useRouter } from '@/i18n/navigation'
 import { AppNav } from '@/components/shell/AppNav'
 import { buttonVariants } from '@/components/ui/Button'
-import { History, Star, TrendingUp, Upload, Target, Gauge, Search, Loader2 } from 'lucide-react'
+import { History, Star, Upload, Target, Gauge, Search, Loader2 } from 'lucide-react'
 import { AILoadingState } from '@/components/ui/AILoadingState'
 import { UpgradeBanner } from '@/components/ui/UpgradeBanner'
 import { importPdfClientSide } from '@/lib/pdf-import'
@@ -254,7 +254,7 @@ export default function AIReviewPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+          <div className="mb-6">
             <div className="rounded-lg border border-border bg-card p-5">
               <h3 className="text-foreground font-bold mb-4 flex items-center gap-2"><Upload className="w-4 h-4 text-muted-foreground" /> {t('uploadNewResume')}</h3>
               <input
@@ -341,17 +341,6 @@ export default function AIReviewPage() {
                   <Star className="w-4 h-4 fill-current" /> {uploadedFileName ? t('reviewUploadedPdf') : t('startReview')}
                 </button>
               )}
-            </div>
-
-            <div className="rounded-lg border border-border bg-card p-5">
-              <h3 className="text-foreground font-bold mb-3">{t('industryBenchmark')}</h3>
-              <div className="h-56 rounded-lg border border-border flex items-center justify-center">
-                <div className="text-center">
-                  <TrendingUp className="mx-auto h-8 w-8 text-muted-foreground mb-2" />
-                  <p className="text-muted-foreground">{t('benchmarkStat')}</p>
-                  <p className="text-foreground text-sm mt-2 font-semibold">{t('seeHowToImprove')}</p>
-                </div>
-              </div>
             </div>
           </div>
 

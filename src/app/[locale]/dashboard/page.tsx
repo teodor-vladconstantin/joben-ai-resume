@@ -20,7 +20,6 @@ import { SignupSurveyCard } from '@/components/dashboard/SignupSurveyCard'
 import { getOnboardingState, getSurveyState } from '@/lib/onboarding/actions'
 import { selectAtsScanCardState } from '@/lib/ats-scan-card'
 import { readAtsSignupAttribution } from '@/lib/ats-attribution'
-import { BenchmarkChart } from '@/components/dashboard/BenchmarkChart'
 import { RedeemCodeCard } from '@/components/dashboard/RedeemCodeCard'
 import { ReferralCard } from '@/components/referral/ReferralCard'
 import { getUserPlan } from '@/lib/plans'
@@ -171,54 +170,39 @@ export default async function DashboardPage({
           {!isNewUser && <RedeemCodeCard currentPlan={currentPlan} />}
           {!isNewUser && <StatCards stats={stats} />}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            {/* Industry Benchmark */}
-            <div className="bg-card p-6 rounded-lg border border-border" suppressHydrationWarning>
-              <h3 className="text-base font-semibold text-foreground mb-2">{d.industryBenchmark.title}</h3>
-              <p className="text-sm text-muted-foreground mb-6">{d.industryBenchmark.description}</p>
-              {hasReviewData ? (
-                <BenchmarkChart userScore={totalScore} />
-              ) : (
-                <div className="h-48 flex items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground text-sm">
-                  {d.industryBenchmark.noData}
-                </div>
-              )}
-            </div>
-
-            {/* Score Breakdown */}
-            <div className="bg-card p-6 rounded-lg border border-border" suppressHydrationWarning>
-              <h3 className="text-base font-semibold text-foreground mb-6">{d.scoreBreakdown.title}</h3>
-              {hasReviewData ? (
-                <>
-                  <div className="space-y-5">
-                     {d.scoreBreakdown.categories.map((item, i) => {
-                       const score = scoreBreakdownData[item.key as keyof typeof scoreBreakdownData];
-                       const isWarning = item.key === 'match' && score < 13
-                       return (
-                         <div key={i}>
-                           <div className="flex justify-between gap-3 text-sm mb-1">
-                             <span className="text-foreground">{item.label}</span>
-                             <span className="text-muted-foreground tabular-nums">{score}/{item.max}</span>
-                           </div>
-                           <div className="w-full bg-border h-1 mb-1">
-                             <div className="bg-primary h-1" style={{ width: `${Math.min((score/item.max)*100, 100)}%` }}></div>
-                           </div>
-                             {isWarning && <p className="text-xs text-foreground border-l-2 border-foreground pl-1.5">{d.scoreBreakdown.warningMatch}</p>}
+          {/* Score Breakdown */}
+          <div className="bg-card p-6 rounded-lg border border-border mb-8" suppressHydrationWarning>
+            <h3 className="text-base font-semibold text-foreground mb-6">{d.scoreBreakdown.title}</h3>
+            {hasReviewData ? (
+              <>
+                <div className="space-y-5">
+                   {d.scoreBreakdown.categories.map((item, i) => {
+                     const score = scoreBreakdownData[item.key as keyof typeof scoreBreakdownData];
+                     const isWarning = item.key === 'match' && score < 13
+                     return (
+                       <div key={i}>
+                         <div className="flex justify-between gap-3 text-sm mb-1">
+                           <span className="text-foreground">{item.label}</span>
+                           <span className="text-muted-foreground tabular-nums">{score}/{item.max}</span>
                          </div>
-                       );
-                     })}
-                  </div>
-                  <p className="mt-4 text-xs text-muted-foreground">{d.scoreBreakdown.latestGradePrefix}{gradeLabel(latestReview?.grade, d.scoreBreakdown.unknownGrade)}</p>
-                  <Link href="/ai-review" className="inline-block mt-2 text-foreground text-sm font-medium border-b border-transparent hover:border-primary transition-colors duration-150 ease-out">{d.scoreBreakdown.cta}</Link>
-                </>
-              ) : (
-                <div className="min-h-50 grid place-items-center">
-                  <div className="w-full rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                    {d.scoreBreakdown.noData}
-                  </div>
+                         <div className="w-full bg-border h-1 mb-1">
+                           <div className="bg-primary h-1" style={{ width: `${Math.min((score/item.max)*100, 100)}%` }}></div>
+                         </div>
+                           {isWarning && <p className="text-xs text-foreground border-l-2 border-foreground pl-1.5">{d.scoreBreakdown.warningMatch}</p>}
+                       </div>
+                     );
+                   })}
                 </div>
-              )}
-            </div>
+                <p className="mt-4 text-xs text-muted-foreground">{d.scoreBreakdown.latestGradePrefix}{gradeLabel(latestReview?.grade, d.scoreBreakdown.unknownGrade)}</p>
+                <Link href="/ai-review" className="inline-block mt-2 text-foreground text-sm font-medium border-b border-transparent hover:border-primary transition-colors duration-150 ease-out">{d.scoreBreakdown.cta}</Link>
+              </>
+            ) : (
+              <div className="min-h-50 grid place-items-center">
+                <div className="w-full rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
+                  {d.scoreBreakdown.noData}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Quick Actions (moved above, right after Profile Completion, for isNewUser) */}
