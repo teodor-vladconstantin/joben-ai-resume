@@ -242,7 +242,6 @@ export type Messages = {
     subGreeting: string
     sidebarSettings: string
     statCards: { resumes: string; coverLetters: string; reviews: string; avgScore: string }
-    industryBenchmark: { title: string; description: string; noData: string }
     scoreBreakdown: {
       title: string
       noData: string
@@ -297,14 +296,6 @@ export type Messages = {
       enterValidCode: string
       couldNotRedeem: string
       successDefault: string
-    }
-    benchmarkChart: {
-      scorePrefix: string
-      ofResumesSuffix: string
-      youLabel: string
-      footerPrefix: string
-      footerMiddle: string
-      footerSuffix: string
     }
   }
   Footer: {

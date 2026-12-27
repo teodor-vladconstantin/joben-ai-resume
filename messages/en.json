@@ -833,11 +833,6 @@
       "reviews": "Reviews",
       "avgScore": "Avg Score"
     },
-    "industryBenchmark": {
-      "title": "Industry Benchmark",
-      "description": "See how your resumes compare to successful candidates.",
-      "noData": "Create a resume to unlock industry benchmarking."
-    },
     "scoreBreakdown": {
       "title": "Score Breakdown",
       "noData": "No score available yet. Generating a resume and requesting an AI Review will update this section.",
@@ -998,14 +993,6 @@
       "enterValidCode": "Enter a valid code.",
       "couldNotRedeem": "Could not redeem code right now.",
       "successDefault": "Recruiting lifetime plan is now active."
-    },
-    "benchmarkChart": {
-      "scorePrefix": "Score ",
-      "ofResumesSuffix": "% of resumes",
-      "youLabel": "You: ",
-      "footerPrefix": "Your score of ",
-      "footerMiddle": " is higher than approximately ",
-      "footerSuffix": " of resumes in our system."
     }
   },
   "CookieConsent": {
