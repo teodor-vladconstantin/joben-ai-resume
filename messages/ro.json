@@ -833,11 +833,6 @@
       "reviews": "Evaluări",
       "avgScore": "Scor Mediu"
     },
-    "industryBenchmark": {
-      "title": "Benchmark de Industrie",
-      "description": "Vezi cum se compară CV-urile tale cu cele ale candidaților de succes.",
-      "noData": "Creează un CV pentru a debloca benchmarking-ul de industrie."
-    },
     "scoreBreakdown": {
       "title": "Detalierea Scorului",
       "noData": "Niciun scor disponibil încă. Generarea unui CV și solicitarea unei Evaluări AI vor actualiza această secțiune.",
@@ -998,14 +993,6 @@
       "enterValidCode": "Introdu un cod valid.",
       "couldNotRedeem": "Codul nu a putut fi activat acum.",
       "successDefault": "Planul Recrutare pe viață este acum activ."
-    },
-    "benchmarkChart": {
-      "scorePrefix": "Scor ",
-      "ofResumesSuffix": "% din CV-uri",
-      "youLabel": "Tu: ",
-      "footerPrefix": "Scorul tău de ",
-      "footerMiddle": " este mai mare decât aproximativ ",
-      "footerSuffix": " din CV-urile din sistemul nostru."
     }
   },
   "CookieConsent": {
@@ -1785,9 +1772,6 @@
       "jobDescriptionPlaceholder": "Descrierea jobului, opțional, pentru o analiză mai precisă",
       "reviewUploadedPdf": "Evaluează PDF-ul Încărcat",
       "startReview": "Începe Evaluarea",
-      "industryBenchmark": "Reper din Industrie",
-      "benchmarkStat": "CV-urile cu scor 92+ primesc de 3 ori mai multe apeluri",
-      "seeHowToImprove": "Vezi cum să te îmbunătățești",
       "reviewExistingResume": "Evaluează un CV Existent",
       "searchPlaceholder": "Caută CV-uri...",
       "noResumesFound": "Niciun CV găsit.",
