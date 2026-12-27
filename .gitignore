@@ -99,3 +99,8 @@ cleanup-reports/
 !.env.example
 !.env.prod.example
 !.env.test.local.example
+
+# Score evals: resumes and results are personal data and this repo is public
+evals/cvs/*
+!evals/cvs/.gitkeep
+evals/results/

@@ -7,8 +7,9 @@ import {
 } from '@/lib/anthropic-with-limits'
 import { ClaudeJsonParseError, parseClaudeJsonText } from '@/lib/claude-json'
 import { maybeRedactContact } from '@/lib/security/redact-contact'
-import { clampAnalysisScores, verifyAnalysisAgainstSource } from '@/lib/ai-review-validation'
+import { clampAnalysisScores, countKeywordsIn, verifyAnalysisAgainstSource } from '@/lib/ai-review-validation'
 import { stripFalsePositiveIssues } from '@/lib/ats-issue-guardrails'
+import { accountCategories, rubricJsonShape, rubricPrompt, scoreCriteria, SCORING_VERSION, type ScoringMode } from '@/lib/resume-scoring'
 import { outputLanguageRule, RENDERED_TEXT_RULE, RESUME_LANGUAGE_RULE } from '@/lib/ai-system-prompt'
 import { createServerClient } from '@/lib/supabase/server'
 import { getRequestId, jsonWithRequestId, logger } from '@/lib/logger'
@@ -22,17 +23,11 @@ import { clientErrorMessage } from '@/lib/security/client-error'
 import { sanitizeForPrompt } from '@/lib/security/prompt-sanitizer'
 import { analyzeSchema } from '@/lib/validation/schemas'
 
-const ANALYZE_SYSTEM_PROMPT = `You are an elite resume analyst and ATS expert. Analyze the resume and return ONLY valid JSON, no markdown, no preamble.
+function buildAnalyzePrompt(mode: ScoringMode): string {
+  return `You are an elite resume analyst and ATS expert. Analyze the resume and return ONLY valid JSON, no markdown, no preamble.
 
-Score across 5 categories:
-- ATS & Structure: max 20 pts
-- Content Quality: max 40 pts
-- Writing Quality: max 10 pts
-- Job Match: max 25 pts
-- Application Ready: max 5 pts
+${rubricPrompt(mode)}
 
-Note: scores are out of 20/40/10/25/5 (total 100).
-Be strict. 85+ should be rare.
 Important rules:
 - Concurrent/overlapping roles are NORMAL and must NOT be flagged as an issue.
 - A role, project, certification, or training with an explicit end date (anything other than "Present"/"Current") is completed. Do NOT flag it as ambiguous, inconsistent, or future-dated just because that end date is before today.
@@ -45,26 +40,24 @@ ${RENDERED_TEXT_RULE}
 - You only see machine-extracted text. Never comment on layout, columns, tables, fonts, colors, images, icons or photos.
 - Ground every claim in the given text: weak_example must be copied verbatim from the resume, keywords_found must appear in the resume, keywords_missing must appear in the job description.
 - strong_example rewrites that same line using only facts it already contains. Where a metric would help but the resume has none, write a placeholder such as [X%] instead of inventing a number.
-- If the job description is "N/A": score job_match on how clearly the resume targets one coherent role (title, summary, skills and experience pointing the same way), and return keywords_missing as [].
+- If the job description is "N/A": return keywords_missing as [].
 Keep output compact:
 - strengths: exactly 3 short items
 - improvements: max 3 items
 - keywords_found: max 10 items
 - keywords_missing: max 10 items
 - ats_warnings: max 5 items
-- feedback strings: max 2 short sentences
+- feedback strings: max 2 short sentences, consistent with the levels you gave, without mentioning levels or points
 
 Return:
 {
-  "overall_score": int,
-  "grade": "Critical|Poor|Fair|Good|Excellent|Outstanding",
-  "job_match_mode": "job_description|general",
+  ${rubricJsonShape(mode)},
   "categories": {
-    "ats_structure": { "score": int, "max": 20, "label": "ATS & Structure", "feedback": "string", "status": "needs_work|ok|good" },
-    "content_quality": { "score": int, "max": 40, "label": "Content", "feedback": "string", "status": "needs_work|ok|good" },
-    "writing_quality": { "score": int, "max": 10, "label": "Writing", "feedback": "string", "status": "needs_work|ok|good" },
-    "job_match": { "score": int, "max": 25, "label": "Job Match", "feedback": "string", "status": "needs_work|ok|good" },
-    "application_ready": { "score": int, "max": 5, "label": "Ready", "feedback": "string", "status": "needs_work|ok|good" }
+    "ats_structure": { "feedback": "string" },
+    "content_quality": { "feedback": "string" },
+    "writing_quality": { "feedback": "string" },
+    "job_match": { "feedback": "string" },
+    "application_ready": { "feedback": "string" }
   },
   "strengths": ["string", "string", "string"],
   "improvements": [
@@ -72,9 +65,23 @@ Return:
   ],
   "keywords_found": ["string"],
   "keywords_missing": ["string"],
-  "ats_warnings": ["string"],
-  "worst_category": "ats_structure|content_quality|writing_quality|job_match|application_ready"
+  "ats_warnings": ["string"]
 }`
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function withFeedback(scores: ReturnType<typeof accountCategories>, modelCategories: unknown) {
+  const texts = isPlainObject(modelCategories) ? modelCategories : {}
+  return Object.fromEntries(
+    Object.entries(scores).map(([key, score]) => {
+      const entry = texts[key]
+      return [key, { ...score, feedback: isPlainObject(entry) && typeof entry.feedback === 'string' ? entry.feedback : '' }]
+    })
+  )
+}
 
 export async function POST(req: Request) {
   const requestId = getRequestId(req)
@@ -129,6 +136,7 @@ export async function POST(req: Request) {
     }
 
     try {
+      const mode: ScoringMode = safeJobDescription ? 'job_description' : 'general'
       const prompt = `Resume:\n${safeResume}\n\nJob description:\n${safeJobDescription || 'N/A'}`
       const messages: MessageParam[] = [
         {
@@ -143,16 +151,34 @@ export async function POST(req: Request) {
         feature: 'reviews',
         inputText: prompt,
         messages,
-        system: ANALYZE_SYSTEM_PROMPT + outputLanguageRule(body.locale),
+        system: buildAnalyzePrompt(mode) + outputLanguageRule(body.locale),
       })
 
       const analysisText = extractTextFromAnthropicMessage(aiResponse)
       const rawAnalysis = stripFalsePositiveIssues(parseClaudeJsonText(analysisText), ['improvements', 'ats_warnings'])
       // Checked against the raw text the user sent, not the prompt-sanitized copy.
-      const analysis = verifyAnalysisAgainstSource(
-        clampAnalysisScores(rawAnalysis, { requestId, userId }),
+      const verified = verifyAnalysisAgainstSource(
+        isPlainObject(rawAnalysis) ? rawAnalysis : {},
         body.resumeText,
         body.jobDescription
+      )
+      const criteria = scoreCriteria(verified, {
+        resumeText: body.resumeText,
+        mode,
+        keywords: {
+          found: countKeywordsIn(verified.keywords_found, body.jobDescription),
+          missing: Array.isArray(verified.keywords_missing) ? verified.keywords_missing.length : 0,
+        },
+      })
+      // clampAnalysisScores derives overall, grade, status and worst category.
+      const analysis = clampAnalysisScores(
+        {
+          ...verified,
+          criteria,
+          scoring_version: SCORING_VERSION,
+          categories: withFeedback(accountCategories(criteria, mode), verified.categories),
+        },
+        { requestId, userId }
       )
 
       const supabase = createServerClient()

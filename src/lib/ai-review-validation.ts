@@ -151,6 +151,13 @@ function mentions(haystack: string, term: string): boolean {
   return Boolean(needle) && ` ${haystack} `.includes(` ${needle} `)
 }
 
+/** How many of these keywords the text (the job description) really contains. */
+export function countKeywordsIn(keywords: unknown, text: string | undefined): number {
+  const haystack = normalizeForMatch(text || '')
+  if (!haystack || !Array.isArray(keywords)) return 0
+  return keywords.filter((keyword) => typeof keyword === 'string' && mentions(haystack, keyword)).length
+}
+
 // Share of the example's words (3+ letters) that occur in the resume. A real
 // quote scores ~1; an example the model made up scores low.
 function quoteOverlap(example: string, normalizedResume: string): number {

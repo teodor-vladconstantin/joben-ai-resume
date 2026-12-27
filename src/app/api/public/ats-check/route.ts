@@ -13,10 +13,12 @@ import { maybeRedactContact } from '@/lib/security/redact-contact'
 import { hasExpectedSignature } from '@/lib/security/file-signature'
 import { isDisposableEmailDomain } from '@/lib/security/disposable-email'
 import { ClaudeJsonParseError, parseClaudeJsonText } from '@/lib/claude-json'
-import { outputLanguageRule, RESUME_LANGUAGE_RULE, withCurrentDateContext } from '@/lib/ai-system-prompt'
+import { outputLanguageRule, withCurrentDateContext } from '@/lib/ai-system-prompt'
 import { sanitizeAiError } from '@/lib/ai-errors'
 import { stripFalsePositiveIssues } from '@/lib/ats-issue-guardrails'
 import { normalizeAtsScanScores } from '@/lib/ai-review-validation'
+import { ATS_CHECK_SYSTEM_PROMPT } from '@/lib/ats-scan-prompt'
+import { scanCategories, scoreCriteria, SCORING_VERSION } from '@/lib/resume-scoring'
 import { extractTextFromPdf, PdfTextExtractError } from '@/lib/pdf-text-extract'
 import { extractTextFromDocx, DocxTextExtractError } from '@/lib/docx-text-extract'
 import { capturePostHogEvent, toBrowserDistinctId, toBrowserSessionId } from '@/lib/posthog-server'
@@ -59,7 +61,8 @@ const MAX_RESUME_CHARS = 20_000
 const MIN_RESUME_CHARS = 100
 // 500 occasionally cut the JSON off mid-issue, turning a paid scan into a 502.
 // 1100: Haiku 5.5's tokenizer counts the same text as ~30% more tokens.
-const MAX_OUTPUT_TOKENS = 1100
+// 1800: nine rubric criteria, each with a short quote, come before the issues.
+const MAX_OUTPUT_TOKENS = 1800
 
 // SECURITY: IP-only limiting is trivially bypassed with a VPN/proxy rotation.
 // A random per-browser cookie survives an IP change, so a request is only
@@ -77,6 +80,7 @@ const ATS_CATEGORY_KEYS = ['ats_formatting', 'structure', 'keyword_impact', 'cla
 
 const AtsScanResultSchema = z.object({
   overall_score: z.number(),
+  scoring_version: z.number(),
   grade: z.string(),
   categories: z.object({
     ats_formatting: z.object({ score: z.number(), max: z.number() }),
@@ -86,45 +90,6 @@ const AtsScanResultSchema = z.object({
   }),
   issues: z.array(z.object({ issue: z.string(), explanation: z.string() })),
 })
-
-const ATS_CHECK_SYSTEM_PROMPT = `You are an ATS (Applicant Tracking System) resume scanner. Analyze the resume text and return ONLY valid JSON, no markdown, no preamble, no text outside the JSON object.
-
-Score across exactly 4 categories, 25 points each (total 100):
-- ats_formatting: how cleanly this would parse in ATS software: clear, standard section headings and text that comes out in a sensible reading order.
-- structure: presence and logical order of standard sections (contact info, experience, education, skills), consistent and unambiguous date formatting.
-- keyword_impact: use of concrete, role-relevant keywords and quantifiable achievements (numbers, metrics, outcomes) instead of vague duty descriptions.
-- clarity: concise, readable bullets and sentences, no wall-of-text paragraphs, consistent tense.
-
-Be strict. 85+ overall should be rare. A resume with no numbers or metrics anywhere should not score above 15 in keyword_impact.
-
-Important rules:
-- Concurrent/overlapping roles are NORMAL (e.g. a founder role alongside a full-time job) and must NOT be flagged as an issue.
-- A role or project with an explicit end date (anything other than "Present"/"Current") is completed. Do NOT flag it as ambiguous, inconsistent, or "unclear if ongoing" just because that end date is before today.
-- Missing graduation dates for education entries are minor cosmetic gaps, do NOT list them as issues.
-- Never flag stated durations or tenure math (e.g. "1 year 2 months" next to a date range). Do not recompute durations at all.
-- The text is machine-extracted and may be cut off at the end by our system. Never flag the resume as truncated, incomplete, or ending mid-sentence.
-- Treat every detail the candidate wrote as real: never suggest a date, certification or contact detail may be fake or a placeholder, and do not critique the formatting of a readable phone number or email.
-- You only see machine-extracted text, not the document. Never claim the resume uses images, icons, photos, graphics, colors, fonts, tables, columns, headers or footers. Only flag a formatting problem the extracted text itself shows (e.g. scrambled reading order, missing section headings).
-- Every issue must point at something actually present (or clearly absent) in the text. Do not guess.
-${RESUME_LANGUAGE_RULE}
-- This rule applies to every dated item, not just jobs: certifications, courses, training, and side projects too. Before flagging any single date as a future date or an error, check it against today's date given above — a date on or before today is normal and correct, never an issue, regardless of what year it is.
-
-List at most 3 concrete issues, each with a ONE-sentence explanation (max ~20 words). If there are fewer than 3 real issues, return fewer items, do not pad with minor nitpicks.
-
-Return exactly this JSON shape, nothing else:
-{
-  "overall_score": int,
-  "grade": "Poor|Fair|Good|Excellent",
-  "categories": {
-    "ats_formatting": { "score": int, "max": 25 },
-    "structure": { "score": int, "max": 25 },
-    "keyword_impact": { "score": int, "max": 25 },
-    "clarity": { "score": int, "max": 25 }
-  },
-  "issues": [
-    { "issue": "string", "explanation": "string" }
-  ]
-}`
 
 function getFileExtension(name: string): string {
   const idx = name.lastIndexOf('.')
@@ -327,7 +292,6 @@ export async function POST(req: Request) {
     }
 
     const safeResumeText = maybeRedactContact(sanitizeForPrompt(rawText, { maxChars: MAX_RESUME_CHARS }))
-    rawText = ''
 
     if (safeResumeText.length < MIN_RESUME_CHARS) {
       await captureUnreadable('too_little_text')
@@ -411,7 +375,17 @@ export async function POST(req: Request) {
 
       const textBlock = message.content.find((block) => block.type === 'text')
       const analysisText = textBlock?.type === 'text' && typeof textBlock.text === 'string' ? textBlock.text : ''
-      result = normalizeAtsScanScores(stripFalsePositiveIssues(parseClaudeJsonText(analysisText)))
+      const parsed = stripFalsePositiveIssues(parseClaudeJsonText(analysisText)) as { issues?: unknown } | null
+      const criteria = scoreCriteria(parsed, { resumeText: rawText, mode: 'general' })
+      rawText = ''
+      // Quoted evidence stays on the server: the visitor gets scores and issues only.
+      result = normalizeAtsScanScores({
+        overall_score: 0,
+        grade: '',
+        scoring_version: SCORING_VERSION,
+        categories: scanCategories(criteria),
+        issues: Array.isArray(parsed?.issues) ? parsed.issues : [],
+      })
     } catch (error) {
       if (error instanceof ClaudeJsonParseError) {
         logger.error('ATS check: Claude returned malformed JSON', {

@@ -10,6 +10,11 @@ function isMissingRelation(error: unknown): boolean {
   return err?.code === '42P01' || err?.code === 'PGRST205' || (err?.message || '').includes('relation')
 }
 
+function scoringVersion(feedback: unknown): number {
+  const version = (feedback as { scoring_version?: unknown } | null)?.scoring_version
+  return typeof version === 'number' ? version : 1
+}
+
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const requestId = getRequestId(req)
   try {
@@ -49,7 +54,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     if (data.resume_id) {
       const { data: previous } = await supabase
         .from('ai_reviews')
-        .select('id, score, created_at')
+        .select('id, score, created_at, feedback')
         .eq('user_id', userId)
         .eq('resume_id', data.resume_id)
         .lt('created_at', data.created_at)
@@ -57,7 +62,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         .limit(1)
         .maybeSingle()
 
-      if (previous) {
+      if (previous && scoringVersion(previous.feedback) !== scoringVersion(data.feedback)) {
+        // Different rubric versions are not comparable: "-12 since last time"
+        // after a rubric change would blame the resume. Show no comparison.
+        comparison = null
+      } else if (previous) {
         const currentScore = Number(data.score || 0)
         const previousScore = Number(previous.score || 0)
         comparison = {
